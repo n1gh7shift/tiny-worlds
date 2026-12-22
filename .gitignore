@@ -1,0 +1,7 @@
+node_modules/
+dist/
+out/
+processor/bin/
+processor/obj/
+__pycache__/
+.env

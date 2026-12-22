@@ -1,0 +1,23 @@
+{
+  "name": "3dtest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test/shots.mjs",
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^26.3.0",
+    "three": "^0.162.0"
+  },
+  "dependencies": {
+    "@crestron/ch5-crcomlib": "^2.14.0",
+    "@crestron/ch5-webxpanel": "^2.8.0"
+  }
+}
