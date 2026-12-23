@@ -173,6 +173,9 @@ function makeWater(uTime) {
         diffuseColor.a = mix(1.0, 0.6, shallow);
         float foam = 1.0 - smoothstep(0.16, 0.3, vWaveH - h);
         diffuseColor = mix(diffuseColor, vec4(0.95, 0.98, 1.0, 0.9), foam * 0.8);`);
+    // The sea takes no shadows. Leaving three's shadow code in turned it white on the TSW-1060 (Mali-450).
+    sh.vertexShader = '#undef USE_SHADOWMAP\n' + sh.vertexShader;
+    sh.fragmentShader = '#undef USE_SHADOWMAP\n' + sh.fragmentShader;
   };
   mat.customProgramCacheKey = () => 'beach-water';
   const m = new THREE.Mesh(g, mat);
