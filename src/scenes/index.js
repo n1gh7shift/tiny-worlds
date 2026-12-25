@@ -20,6 +20,9 @@ import { create as pirate } from './pirate.js';
 import { create as farm } from './farm.js';
 import { create as haunted } from './haunted.js';
 import { create as castle } from './castle.js';
+import { create as bugs } from './bugs.js';
+import { create as airport } from './airport.js';
+import { create as trucks } from './trucks.js';
 
 export const SCENES = {
   beach: { create: beach, title: 'Beach' },
@@ -42,5 +45,8 @@ export const SCENES = {
   farm: { create: farm, title: 'Farm' },
   haunted: { create: haunted, title: 'Haunted Hill' },
   castle: { create: castle, title: 'Castle' },
+  bugs: { create: bugs, title: 'Bug Garden' },
+  airport: { create: airport, title: 'Airport' },
+  trucks: { create: trucks, title: 'Monster Trucks' },
 };
 export const DEFAULT_SCENE = 'beach';

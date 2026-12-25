@@ -13,7 +13,7 @@ namespace Beach3D
 {
     public class ControlSystem : CrestronControlSystem
     {
-        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-80) say which
+        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-83) say which
         // scene is active, so the generic prop joins (100+) that several scenes share read in context.
         static readonly Dictionary<uint, string> Actions = new Dictionary<uint, string>
         {
@@ -30,7 +30,7 @@ namespace Beach3D
             // scene switches
             { 61, "Scene: Beach" }, { 62, "Scene: Winter" }, { 63, "Scene: Space" }, { 64, "Scene: Forest" }, { 65, "Scene: City" }, { 66, "Scene: Reef" },
             { 67, "Scene: Rainbow" }, { 68, "Scene: Galaxy" }, { 69, "Scene: Candy" }, { 70, "Scene: North Pole" },
-            { 71, "Scene: Theme Park" }, { 72, "Scene: Jungle" }, { 73, "Scene: Savannah" }, { 74, "Scene: Dinosaurs" }, { 75, "Scene: Toy Room" }, { 76, "Scene: Construction" }, { 77, "Scene: Pirates" }, { 78, "Scene: Farm" }, { 79, "Scene: Haunted Hill" }, { 80, "Scene: Castle" },
+            { 71, "Scene: Theme Park" }, { 72, "Scene: Jungle" }, { 73, "Scene: Savannah" }, { 74, "Scene: Dinosaurs" }, { 75, "Scene: Toy Room" }, { 76, "Scene: Construction" }, { 77, "Scene: Pirates" }, { 78, "Scene: Farm" }, { 79, "Scene: Haunted Hill" }, { 80, "Scene: Castle" }, { 81, "Scene: Bug Garden" }, { 82, "Scene: Airport" }, { 83, "Scene: Monster Trucks" },
             // shared props across the new scenes
             { 100, "Tree 1" }, { 101, "Tree 2" }, { 102, "Tree 3" }, { 103, "Tree 4" }, { 104, "Tree 5" }, { 105, "Pine 1" }, { 106, "Pine 2" },
             // winter
@@ -140,6 +140,24 @@ namespace Beach3D
             { 632, "Burble the moat snail" }, { 633, "Cook" }, { 634, "Castle beacon" }, { 635, "Village house" }, { 636, "Market stall" }, { 637, "Well" },
             { 638, "Castle farm animals" }, { 639, "Castle guard" }, { 640, "Castle tower" }, { 641, "Castle flag" }, { 642, "Tournament crowd" }, { 643, "Castle tree" },
             { 644, "Meadow" }, { 645, "Castle sky" },
+            // bugs
+            { 650, "Ants" }, { 651, "Ant nest" }, { 652, "Caterpillar" }, { 653, "Rhino beetle" }, { 654, "Garden snail" }, { 655, "Ladybird" },
+            { 656, "Garden spider and web" }, { 657, "Cricket band" }, { 658, "Flowerpot town" }, { 659, "Pond skaters" }, { 660, "Bees" }, { 661, "Garden dragonfly" },
+            { 662, "Hedgehog hill" }, { 663, "Worm" }, { 664, "Rain shower" }, { 665, "Puddle Cup race" }, { 666, "Garden tap" }, { 667, "Garden flower" },
+            { 668, "Garden puddle" }, { 669, "Picnic" }, { 670, "Toadstool" }, { 671, "Strawberry" }, { 672, "Garden lamp" }, { 673, "Fireflies" },
+            { 674, "Watering can" },
+            // airport
+            { 680, "Noodle Air plane" }, { 681, "Odd Sock plane" }, { 682, "Snail Air plane" }, { 683, "Teapot Air plane" }, { 684, "Control tower" }, { 685, "Terminal" },
+            { 686, "Departures board" }, { 687, "Baggage train" }, { 688, "Baggage carousel" }, { 689, "Lemonade tanker" }, { 690, "Stair truck" }, { 691, "Marshaller" },
+            { 692, "Pushback tug" }, { 693, "Airport fire engine" }, { 694, "Airport helicopter" }, { 695, "Biplane" }, { 696, "Lost balloon" }, { 697, "Secret hangar" },
+            { 698, "Windsock" }, { 699, "Runway sheep" }, { 700, "Airport dog" }, { 701, "Air show" }, { 702, "Storm cloud" }, { 703, "Car park" },
+            { 704, "Runway lights" }, { 705, "Airport grass" },
+            // trucks
+            { 710, "Teapot truck" }, { 711, "Sofa truck" }, { 712, "Cactus truck" }, { 713, "Walrus truck" }, { 714, "Bathtub truck" }, { 715, "Sparkle ring" },
+            { 716, "Squashy cars" }, { 717, "Jellies" }, { 718, "Mud pit" }, { 719, "Judges" }, { 720, "Grand finale" }, { 721, "Commentators" },
+            { 722, "Clown car" }, { 723, "Splodge the mascot" }, { 724, "Stadium mole" }, { 725, "Hot-dog stall" }, { 726, "Sausage dog" }, { 727, "Breakdown lorry" },
+            { 728, "Pit crew" }, { 729, "Wind dancers" }, { 730, "Stadium crowd" }, { 731, "Tyre stacks" }, { 732, "Stadium floodlights" }, { 733, "Hay bales" },
+            { 734, "Arena dirt" }, { 735, "Stadium sky" },
         };
         const uint VolumeJoin = 1;
         const string LogPath = "/user/Beach3D.log";

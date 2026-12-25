@@ -56,7 +56,7 @@ for (const [n, want] of [['sand', null], ['sea', null]]) {
 }
 const ball = () => page.evaluate(() => __beach.ballOnScreen());
 let b = await ball(); await page.touchscreen.tap(b.x, b.y); await expect('ball:tap', pulse('ball:tap'));
-await page.waitForFunction(() => !__beach.ball.moving, { timeout: 15000 }).catch(() => {}); await page.tap('#btnReset'); await wait(1600);
+await page.waitForFunction(() => !__beach.ball.moving, { timeout: 15000 }).catch(() => {}); await page.tap('#btnReset'); await page.evaluate(() => document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))); await wait(1600); // menu away: open, it covers the ball
 await page.evaluate(() => { __beach.camera.position.set(-13, 9, 16); __beach.controls.update(); window.sent.length = 0; }); await wait(200);
 b = await ball(); await page.touchscreen.touchStart(b.x, b.y); for (let i = 1; i < 7; i++) await page.touchscreen.touchMove(b.x + i * 15, b.y); await page.touchscreen.touchEnd(); await expect('ball:swipe', pulse('ball:swipe'));
 await page.evaluate(() => { window.sent.length = 0; }); await wait(1000); await page.evaluate(() => { window.sent.length = 0; }); await page.tap('#btnSpin'); await page.tap('#btnSpin'); await wait(1000);

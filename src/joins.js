@@ -11,7 +11,7 @@ export const JOINS = {
   // scene switches
   'scene:beach': 61, 'scene:winter': 62, 'scene:space': 63, 'scene:forest': 64, 'scene:city': 65, 'scene:reef': 66,
   'scene:rainbow': 67, 'scene:galaxy': 68, 'scene:candy': 69, 'scene:northpole': 70,
-  'scene:park': 71, 'scene:jungle': 72, 'scene:savannah': 73, 'scene:dino': 74, 'scene:toys': 75, 'scene:construction': 76, 'scene:pirate': 77, 'scene:farm': 78, 'scene:haunted': 79, 'scene:castle': 80,
+  'scene:park': 71, 'scene:jungle': 72, 'scene:savannah': 73, 'scene:dino': 74, 'scene:toys': 75, 'scene:construction': 76, 'scene:pirate': 77, 'scene:farm': 78, 'scene:haunted': 79, 'scene:castle': 80, 'scene:bugs': 81, 'scene:airport': 82, 'scene:trucks': 83,
   // shared props across the new scenes
   tree0: 100, tree1: 101, tree2: 102, tree3: 103, tree4: 104, pine0: 105, pine1: 106,
   // winter
@@ -96,6 +96,18 @@ export const JOINS = {
   ca_dragon: 620, ca_pip: 621, ca_trumpets: 622, ca_royals: 623, ca_knights: 624, ca_catapult: 625, ca_archers: 626, ca_wizard: 627, ca_jester: 628,
   ca_smith: 629, ca_sword: 630, ca_gate: 631, ca_moat: 632, ca_cook: 633, ca_beacon: 634, ca_house: 635, ca_market: 636, ca_well: 637, ca_animals: 638,
   ca_guard: 639, ca_tower: 640, ca_flag: 641, ca_crowd: 642, ca_tree: 643, ca_ground: 644, ca_sky: 645,
+  // bugs
+  bg_ants: 650, bg_nest: 651, bg_caterpillar: 652, bg_beetle: 653, bg_snail: 654, bg_ladybird: 655, bg_spider: 656, bg_band: 657, bg_town: 658,
+  bg_skaters: 659, bg_hive: 660, bg_dragonfly: 661, bg_hedgehog: 662, bg_worm: 663, bg_rain: 664, bg_race: 665, bg_tap: 666, bg_flower: 667,
+  bg_puddle: 668, bg_picnic: 669, bg_toadstool: 670, bg_strawberry: 671, bg_lamp: 672, bg_fireflies: 673, bg_can: 674,
+  // airport
+  ap_plane0: 680, ap_plane1: 681, ap_plane2: 682, ap_plane3: 683, ap_tower: 684, ap_terminal: 685, ap_board: 686, ap_train: 687, ap_belt: 688,
+  ap_tanker: 689, ap_stairs: 690, ap_marshal: 691, ap_tug: 692, ap_fire: 693, ap_heli: 694, ap_biplane: 695, ap_balloon: 696, ap_hangar: 697,
+  ap_sock: 698, ap_sheep: 699, ap_dog: 700, ap_spotters: 701, ap_cloud: 702, ap_cars: 703, ap_runway: 704, ap_grass: 705,
+  // trucks
+  mt_teapot: 710, mt_sofa: 711, mt_cactus: 712, mt_walrus: 713, mt_bathtub: 714, mt_ring: 715, mt_cars: 716, mt_jelly: 717, mt_mud: 718, mt_judges: 719,
+  mt_screen: 720, mt_box: 721, mt_clowns: 722, mt_mascot: 723, mt_mole: 724, mt_hotdog: 725, mt_dog: 726, mt_tow: 727, mt_pit: 728, mt_tubes: 729,
+  mt_crowd: 730, mt_tyres: 731, mt_lights: 732, mt_hay: 733, mt_dirt: 734, mt_sky: 735,
 };
 export const VOLUME_JOIN = 1; // analog, 0-100, sent when the slider is let go
 

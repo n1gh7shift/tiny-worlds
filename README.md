@@ -1,6 +1,6 @@
 # 3D Scenes
 
-Twenty low-poly 3D scenes you can spin around on a Crestron TSW-1060 / TSW-1070 / TS-1070 touchpanel, which also works as a clock and calendar. Built with three.js, using only CrComLib and WebXPanel from Crestron's CH5 tools, not the CH5 template. Switch scenes from the bottom menu; the old scene freezes and blurs behind a spinner while the next one is built.
+Twenty-three low-poly 3D scenes you can spin around on a Crestron TSW-1060 / TSW-1070 / TS-1070 touchpanel, which also works as a clock and calendar. Built with three.js, using only CrComLib and WebXPanel from Crestron's CH5 tools, not the CH5 template. Switch scenes from the bottom menu; the old scene freezes and blurs behind a spinner while the next one is built.
 
 - **Beach** — island, palms, boat, ball, sandcastle, rocks, clouds (turtle, crab, octopus, geyser, firework, dolphin, magic carpet…).
 - **Winter** — an alpine valley with a chalet, skating rink, frozen waterfall, gondolas and a night aurora.
@@ -22,6 +22,9 @@ Twenty low-poly 3D scenes you can spin around on a Crestron TSW-1060 / TSW-1070 
 - **Farm** — animals that each add a part to a tune, a working tractor and sheepdog, a prize pumpkin and a barn dance.
 - **Haunted Hill** — a funny crooked mansion with ghosts, a skeleton band, a pumpkin choir and a midnight ball.
 - **Castle** — a castle with a marmalade dragon and her youngster, feather-duster jousting, a silly catapult and a royal tournament.
+- **Bug Garden** — a flowerbed at beetle height, with ants carrying a picnic, a caterpillar in rain boots, a cricket band, a downpour and a race.
+- **Airport** — a small, hopeless airport with four daft airlines, runway sheep, a secret hangar, a storm and an air show.
+- **Monster Trucks** — a packed stadium where a teapot, a sofa, a cactus, a walrus and a bathtub on huge wheels jump through a ring of sparkles.
 
 Nearly everything reacts to a tap. The light follows the time of day, using sunrise and sunset for Sydney (`LAT` and `LON` in `src/daytime.js`). A banner plane flies over the clock and icons every 8 to 10 minutes, and they shift by a few pixels, to avoid screen burn.
 
