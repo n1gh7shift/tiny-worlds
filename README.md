@@ -1,5 +1,9 @@
 # Tiny Worlds
 
+**[Play it in your browser](https://n1gh7shift.github.io/tiny-worlds/)**: drag to spin, pinch or scroll to zoom, and tap everything.
+
+[![Nine of the scenes](docs/scenes.jpg)](https://n1gh7shift.github.io/tiny-worlds/)
+
 Twenty-three low-poly 3D scenes you can spin around on a Crestron TSW-1060 / TSW-1070 / TS-1070 touchpanel, which also works as a clock and calendar. Built with three.js, using only CrComLib and WebXPanel from Crestron's CH5 tools, not the CH5 template. Switch scenes from the bottom menu; the old scene freezes and blurs behind a spinner while the next one is built.
 
 - **Beach** — island, palms, boat, ball, sandcastle, rocks, clouds (turtle, crab, octopus, geyser, firework, dolphin, magic carpet…).
@@ -32,9 +36,9 @@ Nearly everything reacts to a tap. The light follows the time of day, using sunr
 
 `src/main.js` is a generic **host**: renderer, camera, sky, the cross-fading lighting engine, clock, banner plane, audio, the menu and the scene switcher. Each scene is one file, `src/scenes/<key>.js`, that plugs in through the contract in **`src/scenes/SCENE_API.md`**. Shared helpers live in `src/kit.js`. To add a scene, write `src/scenes/<key>.js`, register it in `src/scenes/index.js`, and add a `[data-scene]` button in `public/index.html`.
 
-## Try it in a browser
+## Run it on your computer
 
-Play it at **https://n1gh7shift.github.io/tiny-worlds/**, or run it from the code:
+Play the [web copy](https://n1gh7shift.github.io/tiny-worlds/), or run it from the code:
 
 ```
 npm start
