@@ -1,8 +1,19 @@
-# Beach 3D
+# 3D Scenes
 
-A 3D beach you can spin around on a Crestron TSW-1070 or TS-1070 touchpanel, which also works as a clock and calendar. Built with three.js, using only CrComLib and WebXPanel from Crestron's CH5 tools, not the CH5 template.
+Six low-poly 3D scenes you can spin around on a Crestron TSW-1060 / TSW-1070 / TS-1070 touchpanel, which also works as a clock and calendar. Built with three.js, using only CrComLib and WebXPanel from Crestron's CH5 tools, not the CH5 template. Switch scenes from the bottom menu.
 
-Nearly everything reacts to a tap: the ball, boat, palms, towel, sandcastle, rocks, clouds and the banner plane. The light follows the time of day, using sunrise and sunset for Sydney (`LAT` and `LON` in `src/daytime.js`). The plane flies over the clock and icons every 8 to 10 minutes, and they shift by a few pixels, to avoid screen burn.
+- **Beach** — island, palms, boat, ball, sandcastle, rocks, clouds (turtle, crab, octopus, geyser, firework, dolphin, magic carpet…).
+- **Winter** — snowy hills, log cabin, snowman, firs, a frozen lake, falling snow, a night aurora.
+- **Space** — a lunar colony with a rocket launch, rover, habitat, astronaut, aliens and Earth in the sky.
+- **Forest** — autumn woodland, a campfire, pond, deer, mushrooms, falling leaves and night fireflies.
+- **City** — a neon night city with a ferris wheel, fountain, cars, lit windows and signs.
+- **Reef** — an underwater reef with a treasure chest, octopus, clam, fish schools, a turtle and bioluminescence.
+
+Nearly everything reacts to a tap. The light follows the time of day, using sunrise and sunset for Sydney (`LAT` and `LON` in `src/daytime.js`). A banner plane flies over the clock and icons every 8 to 10 minutes, and they shift by a few pixels, to avoid screen burn.
+
+## How it is built
+
+`src/main.js` is a generic **host**: renderer, camera, sky, the cross-fading lighting engine, clock, banner plane, audio, the menu and the scene switcher. Each scene is one file, `src/scenes/<key>.js`, that plugs in through the contract in **`src/scenes/SCENE_API.md`**. Shared helpers live in `src/kit.js`. To add a scene, write `src/scenes/<key>.js`, register it in `src/scenes/index.js`, and add a `[data-scene]` button in `public/index.html`.
 
 ## Build and load
 
@@ -31,9 +42,12 @@ This replaces program slot 1. The login comes from `CP4_AUTH`, as `user:password
 
 ## Tests
 
-The scripts in `test/` drive the page in Chrome, from its default Windows location. Build first, then for example:
+The scripts in `test/` drive the page in Chrome, from its default Windows location.
 
 ```
-node test/ui.mjs <folder-for-screenshots>
-node test/joins.mjs 0
+node test/scene.mjs <key> [day|sunset|night]   # build + screenshot ONE scene in isolation
+node test/switch.mjs                            # load the real build, switch through all six
+node test/ui.mjs <folder-for-screenshots>       # clock, menu, plane (beach-era checks)
 ```
+
+`test/scene.mjs` swaps in a one-scene registry so a broken scene can't break the others' builds — handy when several scenes are being worked on at once. Screenshots land in `preview-shots/`.

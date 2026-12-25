@@ -5,3 +5,5 @@ processor/bin/
 processor/obj/
 __pycache__/
 .env
+.preview/
+preview-shots/

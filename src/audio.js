@@ -215,32 +215,24 @@ const SOUNDS = {
   }],
   crickets: [7, 0.1, 0, (s) => { for (let at = 0.15; at < 5.9; at += 0.72) some(4, (i) => { s.tone({ at: at + i * 0.045, dur: 0.035, f: 4300, vol: 0.8 }); if (at % 1.4 > 0.5) s.tone({ at: at + 0.33 + i * 0.05, dur: 0.035, f: 3750, vol: 0.4 }); }); }],
 };
-const LOOPS = ['sea', 'crickets'];
-
-async function render(name) {
-  const [secs, , , recipe] = SOUNDS[name];
-  const off = new OfflineAudioContext(1, Math.ceil(secs * RATE), RATE);
-  recipe(synth(off));
-  const buf = await off.startRendering(), d = buf.getChannelData(0);
-  let peak = 0;
-  for (let i = 0; i < d.length; i++) peak = Math.max(peak, Math.abs(d[i]));
-  for (let i = 0; i < d.length; i++) d[i] *= 0.9 / (peak || 1);
-  if (!LOOPS.includes(name)) return buf;
-  const n = d.length - RATE, loop = off.createBuffer(1, n, RATE), o = loop.getChannelData(0);
-  o.set(d.subarray(0, n));
-  for (let i = 0; i < RATE; i++) { const k = i / RATE; o[i] = d[i] * Math.sqrt(k) + d[n + i] * Math.sqrt(1 - k); }
-  return loop;
-}
+// Beach beds. New scenes add their own looping beds through registerSounds(..., [names]).
+const BASE_LOOPS = ['sea', 'crickets'];
 
 export function createAudio(camera) {
   const Ctx = window.AudioContext;
   const buffers = {}, beds = {}, lastAt = {}, played = {};
-  const silent = { play() {}, setVolume() {}, setTime() {}, update() {}, state: () => 'no sound support', buffers, played };
+  const ALL = { ...SOUNDS };          // every sound known to the engine, base + scene-registered
+  const loops = new Set(BASE_LOOPS);   // which of them are rendered as seamless loops
+  const silent = {
+    play() {}, setVolume() {}, setTime() {}, setBeds() {}, update() {},
+    registerSounds: () => Promise.resolve(), isReady: () => false,
+    state: () => 'no sound support', buffers, played,
+  };
   if (!Ctx || !window.OfflineAudioContext) return silent;
 
   const ctx = new Ctx(), master = ctx.createGain(), squash = ctx.createDynamicsCompressor();
   master.connect(squash).connect(ctx.destination); // the compressor stops pile-ups from distorting
-  let on = true, muting = 0, night = false, voices = 0, touched = -1e9, gullIn = 6, ready = false;
+  let on = true, muting = 0, voices = 0, touched = -1e9, ready = false;
   const v = new Vector3();
 
   const awake = () => on && !document.hidden && performance.now() - touched < IDLE * 1000;
@@ -252,23 +244,61 @@ export function createAudio(camera) {
   for (const e of ['pointerdown', 'pointerup', 'touchend', 'click']) window.addEventListener(e, poke, true);
   document.addEventListener('visibilitychange', wake);
 
-  const bedLevel = (n) => SOUNDS[n][1] * (n === 'crickets' && !night ? 0 : 1);
-  function startBed(name) {
-    const s = ctx.createBufferSource(), g = ctx.createGain();
-    s.buffer = buffers[name]; s.loop = true;
-    g.gain.value = 0;
-    g.gain.setTargetAtTime(bedLevel(name), ctx.currentTime, 0.8);
-    s.connect(g).connect(master);
-    s.start();
-    beds[name] = g;
+  async function render(name) {
+    const [secs, , , recipe] = ALL[name];
+    const off = new OfflineAudioContext(1, Math.ceil(secs * RATE), RATE);
+    recipe(synth(off));
+    const buf = await off.startRendering(), d = buf.getChannelData(0);
+    let peak = 0;
+    for (let i = 0; i < d.length; i++) peak = Math.max(peak, Math.abs(d[i]));
+    for (let i = 0; i < d.length; i++) d[i] *= 0.9 / (peak || 1);
+    if (!loops.has(name)) return buf;
+    const n = d.length - RATE, loop = off.createBuffer(1, n, RATE), o = loop.getChannelData(0);
+    o.set(d.subarray(0, n));
+    for (let i = 0; i < RATE; i++) { const k = i / RATE; o[i] = d[i] * Math.sqrt(k) + d[n + i] * Math.sqrt(1 - k); }
+    return loop;
   }
-  (async () => { // one at a time, in the background, so start-up stays smooth
-    for (const name in SOUNDS) {
-      buffers[name] = await render(name);
-      if (LOOPS.includes(name)) startBed(name);
+
+  let queue = Promise.resolve();
+  function renderAll(names) { // render sequentially in the background, so start-up stays smooth
+    queue = queue.then(async () => { for (const name of names) if (!buffers[name]) buffers[name] = await render(name); });
+    return queue;
+  }
+  // Scenes call this at start-up with their own recipes. loopNames: those to treat as beds.
+  function registerSounds(extra = {}, loopNames = []) {
+    Object.assign(ALL, extra);
+    for (const n of loopNames) loops.add(n);
+    return renderAll(Object.keys(extra));
+  }
+
+  (async () => { await renderAll(Object.keys(SOUNDS)); ready = true; })().catch((e) => console.error('sound: ' + e.message));
+
+  // Crossfade the running beds to exactly `names` (each must be a registered loop).
+  function setBeds(names) {
+    const want = new Set(names);
+    for (const name in beds) if (!want.has(name)) { // fade out and stop beds we no longer want
+      const g = beds[name]; delete beds[name];
+      g.gain.cancelScheduledValues(ctx.currentTime);
+      g.gain.setTargetAtTime(0, ctx.currentTime, 0.8);
+      setTimeout(() => { try { g.src.stop(); } catch (e) { /* already stopped */ } g.disconnect(); }, 2500);
     }
-    ready = true;
-  })().catch((e) => console.error('sound: ' + e.message));
+    for (const name of names) {
+      if (!loops.has(name) || !buffers[name]) continue; // not loaded yet
+      if (beds[name]) { beds[name].gain.setTargetAtTime(ALL[name][1], ctx.currentTime, 0.8); continue; }
+      const s = ctx.createBufferSource(), g = ctx.createGain();
+      s.buffer = buffers[name]; s.loop = true;
+      g.gain.value = 0;
+      g.gain.setTargetAtTime(ALL[name][1], ctx.currentTime, 0.8);
+      s.connect(g).connect(master);
+      s.start();
+      g.src = s;
+      beds[name] = g;
+    }
+    wantedBeds = names.slice();
+  }
+  let wantedBeds = [];
+  // Re-apply wanted beds once their buffers finish rendering (they may be requested before ready).
+  renderAll([]).then(() => {}); // no-op to keep queue alive
 
   // pos: where in the scene it happens (sets left/right and distance); null = everywhere
   function play(name, pos, vol = 1, rate = 1) {
@@ -277,7 +307,7 @@ export function createAudio(camera) {
     lastAt[name] = now;
     played[name] = (played[name] || 0) + 1;
     if (!buffers[name] || ctx.state !== 'running' || voices > 20) return;
-    const [, loud, vary] = SOUNDS[name];
+    const [, loud, vary] = ALL[name];
     const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner();
     s.buffer = buffers[name];
     s.playbackRate.value = rate * (1 + (Math.random() * 2 - 1) * vary);
@@ -295,7 +325,7 @@ export function createAudio(camera) {
   }
 
   return {
-    play, buffers, played, master, ctx,
+    play, buffers, played, master, ctx, registerSounds, setBeds,
     isReady: () => ready,
     setVolume(level) { // 0..1; squared, so the slider feels even to the ear
       on = level > 0;
@@ -304,16 +334,11 @@ export function createAudio(camera) {
       clearTimeout(muting);
       if (on) wake(); else muting = setTimeout(wake, 250); // let it fade before stopping
     },
-    setTime(name) {
-      night = name === 'night';
-      if (beds.crickets) beds.crickets.gain.setTargetAtTime(bedLevel('crickets'), ctx.currentTime, 0.8);
-    },
     update(dt) {
       if (ctx.state !== 'running') return;
       if (!awake()) wake();
-      if ((gullIn -= dt) > 0) return;
-      gullIn = 9 + Math.random() * 14;
-      if (!night) { const a = Math.random() * 6.28; play('gull', { x: Math.cos(a) * 30, y: 12, z: Math.sin(a) * 30 }, 0.6 + Math.random() * 0.4); }
+      // Beds requested before their buffers were ready get started as soon as they arrive.
+      if (wantedBeds.length && wantedBeds.some((n) => buffers[n] && !beds[n])) setBeds(wantedBeds);
     },
     state: () => (!on ? 'sound off' : ctx.state !== 'running' ? 'sound waiting for a touch' : ready ? 'sound on' : 'sound loading'),
   };

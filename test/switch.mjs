@@ -1,0 +1,48 @@
+// Integration test: load the real build, open the menu, switch through every scene via the
+// picker, screenshot each, and check the switch worked and nothing errored.
+// Usage: node test/switch.mjs [outDir] [query, e.g. webgl1]   (default preview-shots/switch)
+import puppeteer from 'puppeteer-core';
+import { pathToFileURL } from 'node:url';
+import { resolve, join } from 'node:path';
+import { mkdirSync } from 'node:fs';
+import { prepare, swipeUp, wait } from './helper.mjs';
+
+const outDir = resolve(process.argv[2] || 'preview-shots/switch');
+mkdirSync(outDir, { recursive: true });
+const keys = ['beach', 'winter', 'space', 'forest', 'city', 'reef'];
+
+const browser = await puppeteer.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', args: ['--ignore-gpu-blocklist'], defaultViewport: { width: 1280, height: 800, hasTouch: true } });
+const page = await browser.newPage();
+let bad = 0;
+page.on('pageerror', (e) => { bad++; console.log('PAGE ERROR:', e.message); });
+page.on('console', (m) => { if (m.type() === 'error') console.log('console.error:', m.text()); });
+await prepare(page, '2026-12-22T12:00:00');
+await page.goto(pathToFileURL(resolve('dist/index.html')).href + (process.argv[3] ? '?' + process.argv[3] : ''));
+await wait(2000);
+
+// Open the menu and shoot it so we can see the picker layout.
+await swipeUp(page); await wait(600);
+await page.screenshot({ path: join(outDir, 'menu.png') });
+
+const current = () => page.evaluate(() => window.__scene.active.key);
+for (const k of keys) {
+  if (!(await page.$(`[data-scene="${k}"]`))) { bad++; console.log('MISSING picker button:', k); continue; }
+  if (await current() !== k) {
+    if (!(await page.evaluate(() => document.getElementById('menu').classList.contains('open')))) { await swipeUp(page); await wait(500); }
+    await page.tap(`[data-scene="${k}"]`);
+    await wait(2500);
+  }
+  const now = await current();
+  if (now !== k) { bad++; console.log(`FAIL switch to ${k} (got ${now})`); continue; }
+  const fps = await page.evaluate(() => window.__scene.getFps());
+  // close menu for a clean shot
+  await page.touchscreen.tap(640, 300); await wait(900);
+  await page.screenshot({ path: join(outDir, `${k}.png`) });
+  console.log(`ok  ${k}  (fps ~${fps})`);
+}
+
+// Switch back to beach and confirm it still runs (dispose/rebuild cycle survived).
+await swipeUp(page); await wait(500); await page.tap('[data-scene="beach"]'); await wait(1500);
+console.log(bad ? `${bad} PROBLEM(S)` : 'switch: all six scenes load and render');
+await browser.close();
+process.exit(bad ? 1 : 0);

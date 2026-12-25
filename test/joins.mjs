@@ -44,7 +44,7 @@ const spot = (n) => page.evaluate((n) => {
   }
   return null;
 }, n);
-const items = Object.keys(JOINS).filter((n) => !/:|sea|sand|plane/.test(n));
+const items = Object.keys(JOINS).filter((n) => JOINS[n] < 60 && !/:|sea|sand|plane/.test(n)); // the beach's own: below 60
 for (const n of items.filter((_, i) => part && i % 2 === part - 1)) { const q = await spot(n); if (!q) { check(false, n + ': could not be seen from any angle tried'); continue; } await page.touchscreen.tap(q.x, q.y); await expect(n, pulse(n)); }
 if (part === 0) {
 await page.tap('[data-time=day]'); await wait(200);
