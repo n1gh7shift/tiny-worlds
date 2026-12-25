@@ -11,7 +11,7 @@ export const JOINS = {
   // scene switches
   'scene:beach': 61, 'scene:winter': 62, 'scene:space': 63, 'scene:forest': 64, 'scene:city': 65, 'scene:reef': 66,
   'scene:rainbow': 67, 'scene:galaxy': 68, 'scene:candy': 69, 'scene:northpole': 70,
-  'scene:park': 71, 'scene:jungle': 72, 'scene:savannah': 73, 'scene:dino': 74, 'scene:toys': 75, 'scene:construction': 76, 'scene:pirate': 77, 'scene:farm': 78, 'scene:haunted': 79,
+  'scene:park': 71, 'scene:jungle': 72, 'scene:savannah': 73, 'scene:dino': 74, 'scene:toys': 75, 'scene:construction': 76, 'scene:pirate': 77, 'scene:farm': 78, 'scene:haunted': 79, 'scene:castle': 80,
   // shared props across the new scenes
   tree0: 100, tree1: 101, tree2: 102, tree3: 103, tree4: 104, pine0: 105, pine1: 106,
   // winter
@@ -92,6 +92,10 @@ export const JOINS = {
   hh_clock: 590, hh_house: 591, hh_door: 592, hh_window: 593, hh_organ: 594, hh_band: 595, hh_pumpkins: 596, hh_cauldron: 597, hh_witch: 598,
   hh_armour: 599, hh_cat: 600, hh_spider: 601, hh_bats: 602, hh_gate: 603, hh_grave: 604, hh_maze: 605, hh_coach: 606, hh_flora: 607, hh_pip: 608,
   hh_shady: 609, hh_gramps: 610, hh_lantern: 611, hh_tree: 612, hh_ground: 613,
+  // castle
+  ca_dragon: 620, ca_pip: 621, ca_trumpets: 622, ca_royals: 623, ca_knights: 624, ca_catapult: 625, ca_archers: 626, ca_wizard: 627, ca_jester: 628,
+  ca_smith: 629, ca_sword: 630, ca_gate: 631, ca_moat: 632, ca_cook: 633, ca_beacon: 634, ca_house: 635, ca_market: 636, ca_well: 637, ca_animals: 638,
+  ca_guard: 639, ca_tower: 640, ca_flag: 641, ca_crowd: 642, ca_tree: 643, ca_ground: 644, ca_sky: 645,
 };
 export const VOLUME_JOIN = 1; // analog, 0-100, sent when the slider is let go
 

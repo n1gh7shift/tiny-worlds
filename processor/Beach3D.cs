@@ -13,7 +13,7 @@ namespace Beach3D
 {
     public class ControlSystem : CrestronControlSystem
     {
-        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-79) say which
+        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-80) say which
         // scene is active, so the generic prop joins (100+) that several scenes share read in context.
         static readonly Dictionary<uint, string> Actions = new Dictionary<uint, string>
         {
@@ -30,7 +30,7 @@ namespace Beach3D
             // scene switches
             { 61, "Scene: Beach" }, { 62, "Scene: Winter" }, { 63, "Scene: Space" }, { 64, "Scene: Forest" }, { 65, "Scene: City" }, { 66, "Scene: Reef" },
             { 67, "Scene: Rainbow" }, { 68, "Scene: Galaxy" }, { 69, "Scene: Candy" }, { 70, "Scene: North Pole" },
-            { 71, "Scene: Theme Park" }, { 72, "Scene: Jungle" }, { 73, "Scene: Savannah" }, { 74, "Scene: Dinosaurs" }, { 75, "Scene: Toy Room" }, { 76, "Scene: Construction" }, { 77, "Scene: Pirates" }, { 78, "Scene: Farm" }, { 79, "Scene: Haunted Hill" },
+            { 71, "Scene: Theme Park" }, { 72, "Scene: Jungle" }, { 73, "Scene: Savannah" }, { 74, "Scene: Dinosaurs" }, { 75, "Scene: Toy Room" }, { 76, "Scene: Construction" }, { 77, "Scene: Pirates" }, { 78, "Scene: Farm" }, { 79, "Scene: Haunted Hill" }, { 80, "Scene: Castle" },
             // shared props across the new scenes
             { 100, "Tree 1" }, { 101, "Tree 2" }, { 102, "Tree 3" }, { 103, "Tree 4" }, { 104, "Tree 5" }, { 105, "Pine 1" }, { 106, "Pine 2" },
             // winter
@@ -134,6 +134,12 @@ namespace Beach3D
             { 596, "Pumpkin choir" }, { 597, "Cauldron" }, { 598, "Witch" }, { 599, "Suit of armour" }, { 600, "Haunted cat" }, { 601, "Spider" },
             { 602, "Bats" }, { 603, "Haunted gate" }, { 604, "Headstone" }, { 605, "Hedge maze" }, { 606, "Snail coach" }, { 607, "Dusting ghost" },
             { 608, "Little ghost" }, { 609, "Lampshade ghost" }, { 610, "Sleeping ghost" }, { 611, "Haunted lantern" }, { 612, "Haunted tree" }, { 613, "Haunted ground" },
+            // castle
+            { 620, "Clementine the dragon" }, { 621, "Pip the baby dragon" }, { 622, "Royal tournament" }, { 623, "King and queen" }, { 624, "Jousting knights" }, { 625, "Catapult" },
+            { 626, "Archers" }, { 627, "Wizard" }, { 628, "Jester" }, { 629, "Blacksmith" }, { 630, "Sword in the anvil" }, { 631, "Drawbridge" },
+            { 632, "Burble the moat snail" }, { 633, "Cook" }, { 634, "Castle beacon" }, { 635, "Village house" }, { 636, "Market stall" }, { 637, "Well" },
+            { 638, "Castle farm animals" }, { 639, "Castle guard" }, { 640, "Castle tower" }, { 641, "Castle flag" }, { 642, "Tournament crowd" }, { 643, "Castle tree" },
+            { 644, "Meadow" }, { 645, "Castle sky" },
         };
         const uint VolumeJoin = 1;
         const string LogPath = "/user/Beach3D.log";

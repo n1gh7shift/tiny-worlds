@@ -19,6 +19,7 @@ import { create as construction } from './construction.js';
 import { create as pirate } from './pirate.js';
 import { create as farm } from './farm.js';
 import { create as haunted } from './haunted.js';
+import { create as castle } from './castle.js';
 
 export const SCENES = {
   beach: { create: beach, title: 'Beach' },
@@ -40,5 +41,6 @@ export const SCENES = {
   pirate: { create: pirate, title: 'Pirates' },
   farm: { create: farm, title: 'Farm' },
   haunted: { create: haunted, title: 'Haunted Hill' },
+  castle: { create: castle, title: 'Castle' },
 };
 export const DEFAULT_SCENE = 'beach';
