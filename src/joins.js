@@ -33,8 +33,8 @@ export const JOINS = {
   rr_star5: 188, rr_comet: 189, rr_stand: 190, rr_fire: 191, rr_track: 192, kart6: 193, kart7: 194, kart8: 195, kart9: 196,
   rr_prism: 197, rr_critters: 198, rr_loop: 199,
   // galaxy
-  gx_planet0: 200, gx_planet1: 201, gx_planet2: 202, gx_planet3: 203, gx_planet4: 204, gx_planet5: 205, gx_star: 206, gx_blackhole: 207, gx_comet: 208,
-  gx_ufo: 209, gx_pulsar: 210, gx_core: 211, gx_nebula: 212, gx_belt: 213, gx_meteor: 214,
+  gx_mercury: 200, gx_venus: 201, gx_earth: 202, gx_mars: 203, gx_jupiter: 204, gx_saturn: 205, gx_star: 206, gx_blackhole: 207, gx_comet: 208,
+  gx_ufo: 209, gx_pulsar: 210, gx_core: 211, gx_nebula: 212, gx_belt: 213, gx_meteor: 214, gx_uranus: 215, gx_neptune: 216, gx_moon: 217,
   // candy
   cd_giant: 220, cd_pond: 221, cd_house: 222, cd_train: 223, cd_bear: 224, cd_ginger0: 225, cd_ginger1: 226, cd_cupcake: 227, cd_donut: 228,
   cd_cone: 229, cd_cloud0: 230, cd_cloud1: 231, cd_gum0: 232, cd_gum1: 233, cd_gum2: 234, cd_cane0: 235, cd_cane1: 236, cd_cane2: 237,

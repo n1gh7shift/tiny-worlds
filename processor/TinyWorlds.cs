@@ -56,9 +56,9 @@ namespace TinyWorlds
             { 188, "Rainbow star 6" }, { 189, "Rainbow comet" }, { 190, "Grandstand" }, { 191, "Fireworks" }, { 192, "Track" },
             { 193, "Kart: Captain Crumb" }, { 194, "Kart: Professor Fizzwing" }, { 195, "Kart: Mossbert" }, { 196, "Kart: Zuzu" }, { 197, "Power-up prism" }, { 198, "Carnival islands" }, { 199, "Light loop" },
             // galaxy
-            { 200, "Lava world" }, { 201, "Ocean world" }, { 202, "Desert world (moon)" }, { 203, "Gas giant" }, { 204, "Ringed giant" }, { 205, "Ice world" },
-            { 206, "Star" }, { 207, "Black hole" }, { 208, "Comet" }, { 209, "UFO" }, { 210, "Pulsar" }, { 211, "Galaxy core" },
-            { 212, "Nebula" }, { 213, "Asteroid belt" }, { 214, "Shooting star" },
+            { 200, "Mercury" }, { 201, "Venus" }, { 202, "Earth" }, { 203, "Mars" }, { 204, "Jupiter" }, { 205, "Saturn" },
+            { 206, "Sun" }, { 207, "Black hole" }, { 208, "Comet" }, { 209, "UFO" }, { 210, "Pulsar" }, { 211, "Galaxy core" },
+            { 212, "Nebula" }, { 213, "Asteroid belt" }, { 214, "Shooting star" }, { 215, "Uranus" }, { 216, "Neptune" }, { 217, "Moon" },
             // candy
             { 220, "Giant lollipop" }, { 221, "Chocolate pond" }, { 222, "Gingerbread house" }, { 223, "Candy train" }, { 224, "Jelly bear" }, { 225, "Gingerbread person 1" },
             { 226, "Gingerbread person 2" }, { 227, "Cupcake" }, { 228, "Doughnut" }, { 229, "Ice-cream trees" }, { 230, "Candyfloss cloud 1" }, { 231, "Candyfloss cloud 2" },

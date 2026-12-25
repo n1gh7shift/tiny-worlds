@@ -1,5 +1,5 @@
-// Deep space: a grand spiral galaxy turning behind a toy solar system. Six planets, the star,
-// an asteroid belt, a black hole that swallows a planet and spits it back, a comet, a pulsar,
+// Deep space: a grand spiral galaxy turning behind a toy solar system. The eight planets in
+// their real order (sizes and distances squashed to fit), the Sun, an asteroid belt, a black hole that swallows a planet and spits it back, a comet, a pulsar,
 // a flying saucer and a nebula all react to a tap; empty sky gives a shooting star.
 //
 // Kept cheap for a Mali-450: the galaxy is two Points objects and one textured disc turned as
@@ -261,29 +261,37 @@ export function create(ctx) {
   }
   const sphere = (r, d = 2) => prep(new THREE.IcosahedronGeometry(r, d));
 
-  // 0 - lava world: dark crust, with the glowing faces split off into an unlit mesh
-  const lava = planet(4.9, 2.6, 0.11, 1.0, 0.2, 0.25);
+  // 0 - Mercury: small, grey and cratered
+  const mercury = planet(3.7, 0.5, 0.16, 0.5, 0, 0.1);
+  add(mercury.body, paint(sphere(0.5, 2), (c) => {
+    const n = vnoise(c.x * 6 + 30, c.z * 6 + c.y * 5 + 30);
+    return jit(C(n > 0.62 ? '#8a817a' : n > 0.36 ? '#bdb3aa' : '#e6ddd2'), 0.08);
+  }), litMat);
+
+  // 1 - Venus: golden cloud, with the glowing faces split off into an unlit mesh. It spins backwards.
+  const venus = planet(5.4, 2.75, 0.115, 1.0, 0.05, -0.12);
   const magmaMat = plain();
   {
     const g = sphere(1.0, 2), p = g.attributes.position.array, crust = [], hot = [];
     for (let i = 0; i < p.length; i += 9) {
       const x = (p[i] + p[i + 3] + p[i + 6]) / 3, y = (p[i + 1] + p[i + 4] + p[i + 7]) / 3, z = (p[i + 2] + p[i + 5] + p[i + 8]) / 3;
-      const crack = Math.abs(vnoise(x * 2.4 + y + 8, z * 2.4 - y * 1.3 + 8) - 0.5) < 0.09;
+      const crack = Math.abs(vnoise(x * 2.4 + y + 8, z * 2.4 - y * 1.3 + 8) - 0.5) < 0.035;
       (crack ? hot : crust).push(...p.slice(i, i + 9));
     }
     const part = (a, fn) => { const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); q.computeVertexNormals(); return paint(q, fn); };
-    add(lava.body, part(crust, () => jit(C('#5a3440'), 0.2)), litMat);
-    add(lava.body, part(hot, () => jit(C(rand() < 0.4 ? '#ffc23a' : '#ff6420'), 0.08)), magmaMat);
+    add(venus.body, part(crust, (c) => jit(C(['#f3dca0', '#e2b562', '#edcb84'][Math.floor((c.y + c.x * 0.35 + 2) * 3.2) % 3]), 0.05)), litMat);
+    add(venus.body, part(hot, () => jit(C(rand() < 0.4 ? '#ffb43a' : '#ff7a28'), 0.08)), magmaMat);
     g.dispose();
   }
 
-  // 1 - ocean world, with clouds and something living in it
-  const ocean = planet(7.8, 0.35, 0.075, 1.35, 0.3, 0.2);
-  add(ocean.body, paint(sphere(1.35, 2), (c) => {
-    const n = vnoise(c.x * 1.5 + c.y + 20, c.z * 1.5 - c.y + 20);
-    return jit(C(Math.abs(c.y) > 1.18 ? '#f2fbff' : n > 0.66 ? '#4fb35a' : n > 0.6 ? '#ecd694' : n > 0.4 ? '#2a92dc' : '#1b6cc4'), 0.05);
+  // 2 - Earth, with clouds, the Moon and something living in the sea
+  const ocean = planet(8.2, 0.12, 0.085, 1.1, 0.41, 0.2);
+  add(ocean.body, paint(sphere(1.1, 2), (c) => {
+    const n = vnoise(c.x * 1.8 + c.y * 1.2 + 20, c.z * 1.8 - c.y * 1.2 + 20);
+    return jit(C(Math.abs(c.y) > 0.95 ? '#f2fbff' : n > 0.62 ? '#4fb35a' : n > 0.57 ? '#ecd694' : n > 0.4 ? '#2a92dc' : '#1b6cc4'), 0.05);
   }), litMat);
   const clouds = add(ocean.tilt, merge(...[0, 1, 2, 3, 4, 5].map((i) => blob('#ffffff', 0.4, 0.09, 0.2, 0, 1.45, 0).rotateX(0.7 + rand() * 1.2).rotateY((i / 6) * TAU + rand()))), litMat);
+  clouds.scale.setScalar(0.815);
   const whaleRig = new THREE.Group();
   ocean.holder.add(whaleRig);
   const whale = add(whaleRig, merge(
@@ -293,20 +301,26 @@ export function create(ctx) {
   ), litMat);
   whale.visible = false;
 
-  // 2 - a violet desert with a moon
-  const desert = planet(10.7, 3.75, 0.055, 1.15, -0.25, 0.3);
-  add(desert.body, paint(sphere(1.15, 2), (c) => {
-    const n = vnoise(c.x * 2 + c.y + 40, c.z * 2 - c.y + 40);
-    return jit(C(n > 0.62 ? '#e0b4ff' : n > 0.4 ? '#a874e8' : '#7446b8'), 0.07);
-  }), litMat);
   const moonRig = new THREE.Group();
   moonRig.rotation.set(0.35, 0, 0.3);
-  desert.holder.add(moonRig);
-  const moon = add(moonRig, paint(sphere(0.36, 1), () => jit(C('#d8dce8'), 0.14)), litMat);
+  ocean.holder.add(moonRig);
+  const moon = add(moonRig, paint(sphere(0.3, 1), () => jit(C('#d8dce8'), 0.14)), litMat);
   let moonA = 0, moonFast = 0;
 
-  // 3 - banded gas giant with a storm
-  const giant = planet(16.4, 5.95, 0.032, 2.35, 0.18, 0.28);
+  // 3 - Mars: rust red with ice caps, and a dust storm that wraps right round it
+  const mars = planet(10.9, 3.7, 0.065, 0.74, 0.44, 0.3);
+  add(mars.body, paint(sphere(0.74, 2), (c) => {
+    const n = vnoise(c.x * 3 + c.y + 40, c.z * 3 - c.y + 40);
+    return jit(C(Math.abs(c.y) > 0.655 ? '#fff4ee' : n > 0.6 ? '#8f3520' : n > 0.36 ? '#cc5630' : '#e88654'), 0.06);
+  }), litMat);
+  const dust = add(mars.tilt, merge(...Array.from({ length: 16 }, (_, i) => {
+    const s = 0.2 + rand() * 0.16;
+    return blob(['#e8a070', '#d07848', '#f4c090'][i % 3], s * 1.5, s * 0.7, s, 0, (rand() - 0.5) * 0.9, 0.95).rotateY((i / 16) * TAU + rand() * 0.3);
+  })), plain());
+  dust.visible = false;
+
+  // 4 - Jupiter: the biggest, banded, with its red storm
+  const giant = planet(16.6, 5.95, 0.036, 2.35, 0.05, 0.28);
   {
     const bands = ['#f3d3a0', '#d98d52', '#f7e4c0', '#b8643c', '#eebb80', '#cf7f4a', '#f6dcb4', '#a8583a'];
     add(giant.body, paint(prep(new THREE.SphereGeometry(2.35, 20, 14)), (c) => {
@@ -327,18 +341,22 @@ export function create(ctx) {
   })), plain({ side: THREE.DoubleSide }));
   bolts.visible = false;
 
-  // 4 - ringed giant; three separate rings so they can fly apart
-  const ringed = planet(22.6, 2.75, 0.022, 1.95, 0.42, 0.25, 3);
-  add(ringed.body, paint(sphere(1.95, 2), (c) => jit(C(['#3fb8a8', '#6fdcc0', '#55c8b4', '#a4f0d4'][Math.floor((c.y + 2) * 2.2) % 4]), 0.05)), litMat);
-  const rings = [[2.45, 2.85, '#fff0c8'], [2.95, 3.45, '#f0a890'], [3.55, 3.85, '#c8b0ff']].map(([a, b, hex]) => {
+  // 5 - Saturn; three separate rings so they can fly apart
+  const ringed = planet(22.3, 2.85, 0.026, 1.9, 0.47, 0.25, 3);
+  {
+    const bands = ['#e6cc92', '#f6e6ba', '#d9b676', '#efd7a0', '#caa566', '#f2deaa'];
+    add(ringed.body, paint(prep(new THREE.SphereGeometry(1.9, 20, 12)), (c) => jit(C(bands[Math.floor((Math.acos(c.y / c.length()) / Math.PI) * 12) % 6]), 0.03)), litMat);
+  }
+  const rings = [[2.25, 2.6, '#b8a07c'], [2.66, 3.12, '#f6e2b4'], [3.24, 3.5, '#d8bc8c']].map(([a, b, hex]) => {
     const g = prep(new THREE.RingGeometry(a, b, 40, 1)).rotateX(-Math.PI / 2);
     return add(ringed.tilt, paint(g, () => jit(C(hex).multiplyScalar(0.85), 0.12)), plain({ side: THREE.DoubleSide }));
   });
 
-  // 5 - ice world: every face is a wedge reaching towards the centre, so it can burst apart
-  const ice = planet(28, 0.42, 0.016, 1.45, 0.1, 0.22);
+  // 6 - Uranus: an ice giant lying on its side, ring and all. Every face is a wedge reaching
+  // towards the centre, so it can burst apart
+  const ice = planet(27.4, 0.1, 0.019, 1.45, 1.71, 0.22, 1.9);
   const iceGeo = (() => {
-    const p = sphere(1.45, 1).attributes.position.array, out = [];
+    const p = sphere(1.45, 2).attributes.position.array, out = [];
     for (let i = 0; i < p.length; i += 9) {
       const [a, b, c] = [0, 3, 6].map((k) => [p[i + k], p[i + k + 1], p[i + k + 2]]), o = [0, 1, 2].map((k) => (a[k] + b[k] + c[k]) * 0.13);
       out.push(...a, ...b, ...c, ...a, ...o, ...b, ...b, ...o, ...c, ...c, ...o, ...a);
@@ -347,9 +365,10 @@ export function create(ctx) {
     g.setAttribute('position', new THREE.Float32BufferAttribute(out, 3));
     g.computeVertexNormals();
     let tone;
-    return paint(g, (c, i) => { if (i % 4 === 0) tone = jit(C(rand() < 0.3 ? '#ffffff' : rand() < 0.5 ? '#a8e6ff' : '#d4f4ff'), 0.05); return i % 4 ? C('#5cbcf0') : tone; });
+    return paint(g, (c, i) => { if (i % 4 === 0) tone = jit(C(Math.abs(c.y) > 1 ? '#c8f6f4' : rand() < 0.5 ? '#8fe0e2' : '#a2e9e8'), 0.035); return i % 4 ? C('#4fb4cc') : tone; });
   })();
   add(ice.body, iceGeo, litMat2);
+  add(ice.tilt, prep(new THREE.RingGeometry(2.0, 2.12, 40, 1), C('#9fc4cc')).rotateX(-Math.PI / 2), plain({ side: THREE.DoubleSide }));
   const iceHome = iceGeo.attributes.position.array.slice();
   const iceDirs = [];
   for (let i = 0; i < iceHome.length; i += 36) { const d = new THREE.Vector3(iceHome[i] + iceHome[i + 3] + iceHome[i + 6], iceHome[i + 1] + iceHome[i + 4] + iceHome[i + 7], iceHome[i + 2] + iceHome[i + 5] + iceHome[i + 8]).normalize(); iceDirs.push([d, 0.6 + rand() * 0.8]); }
@@ -364,6 +383,19 @@ export function create(ctx) {
   const iceHeart = add(ice.holder, prep(new THREE.IcosahedronGeometry(0.5, 0), C('#7ff0ff')), plain());
   iceHeart.visible = false;
 
+  // 7 - Neptune: deep blue, with a dark spot and the fastest winds of all
+  const neptune = planet(31.3, 3.95, 0.014, 1.4, 0.49, 0.26);
+  add(neptune.body, paint(sphere(1.4, 2), (c) => {
+    if (Math.hypot(c.x / 0.55, (c.y + 0.35) / 0.3) < 1 && c.z > 0) return jit(C('#14287c'), 0.04);
+    const n = vnoise(c.x * 1.1 + 60, c.y * 5 + 60);
+    return jit(C(n > 0.72 ? '#a9c8ff' : n > 0.45 ? '#3f74f0' : '#2a51cc'), 0.05);
+  }), litMat);
+  const winds = add(neptune.tilt, merge(...Array.from({ length: 9 }, (_, i) => {
+    const y = (i / 8 - 0.5) * 2.3, r = Math.sqrt(Math.max(1.62 ** 2 - y * y, 0.2));
+    return prep(new THREE.TorusGeometry(r, 0.045, 3, 14, 1.5 + rand() * 1.6), C(i % 3 ? '#dfeaff' : '#8fb4ff')).rotateX(Math.PI / 2).rotateY(rand() * TAU).translate(0, y, 0);
+  })), plain());
+  winds.visible = false;
+
   // orbit lines: one draw call
   const lineMat = new THREE.LineBasicMaterial({ fog: false, transparent: true, opacity: 0.55, depthWrite: false });
   {
@@ -375,7 +407,7 @@ export function create(ctx) {
   }
 
   // asteroid belt: merged, turned as one object
-  const BELT = [12.4, 14.1];
+  const BELT = [12.3, 13.7]; // between Mars and Jupiter
   const belt = add(group, merge(...Array.from({ length: 110 }, () => {
     const a = rand() * TAU, r = lerp(BELT[0], BELT[1], rand()), s = 0.09 + rand() ** 3 * 0.3;
     return prep(new THREE.IcosahedronGeometry(1, 0), jit(C(rand() < 0.5 ? '#a08c80' : '#c4aa90'), 0.15))
@@ -465,20 +497,29 @@ export function create(ctx) {
     if (p.captured || !sched.play('p' + p.i, dur, fn, done)) return;
     sfx(sound, p.home, 0.9);
   };
-  item('gx_planet0', lava.holder, lava.r, trick(lava, 'gx_lava', 3, (k, t) => {
+  let lap = 0;
+  const mercuryTrick = trick(mercury, 'gx_zip', 3, (k) => { // the fastest planet: three laps of the Sun in one go
+    mercury.angle = lap + smoothstep(0, 1, k) * TAU * 3;
+    mercury.spinUp = bump(k) * 10;
+    mercury.holder.scale.setScalar(1 + bump(k) * 0.5);
+    puff(2, mercury.home, { color: ['#ffffff', '#ffe6a0', '#cfc6bc'], speed: 0.3, size: 0.16, life: 0.8, jitter: 0.3 });
+  }, () => { mercury.angle %= TAU; mercury.spinUp = 0; mercury.holder.scale.setScalar(1); });
+  item('gx_mercury', mercury.holder, mercury.r, () => { if (!sched.has('p' + mercury.i)) lap = mercury.angle; mercuryTrick(); });
+
+  item('gx_venus', venus.holder, venus.r, trick(venus, 'gx_lava', 3, (k, t) => {
     const b = bump(k);
     magmaMat.color.setRGB(1 + b, 1 + b * 0.8, 1 + b * 0.5);
-    lava.holder.scale.setScalar(1 + b * 0.22 + Math.sin(t * 34) * 0.03 * b);
-    if (k < 0.75) puff(2, v1.copy(lava.home).addScaledVector(Y, 0.9), { sphere: false, color: ['#ffd23a', '#ff7a1e', '#ff3a1a'], speed: 1.9, up: 6, g: 6, size: 0.17, life: 1.1, jitter: 0.4 });
-  }, () => { magmaMat.color.setRGB(1, 1, 1); lava.holder.scale.setScalar(1); }));
+    venus.holder.scale.setScalar(1 + b * 0.22 + Math.sin(t * 34) * 0.03 * b);
+    if (k < 0.75) puff(2, v1.copy(venus.home).addScaledVector(Y, 0.9), { sphere: false, color: ['#ffd23a', '#ff7a1e', '#ff3a1a'], speed: 1.9, up: 6, g: 6, size: 0.17, life: 1.1, jitter: 0.4 });
+  }, () => { magmaMat.color.setRGB(1, 1, 1); venus.holder.scale.setScalar(1); }));
 
   let wet = 0;
   const oceanTrick = trick(ocean, 'gx_splash', 3.4, (k) => {
     ocean.spinUp = bump(k) * 5;
     whaleRig.rotation.y = faceCamera(camera, ocean.home.x, ocean.home.z);
-    const a = lerp(-1.25, 1.25, k), h = 1.05 + Math.cos(a * 1.2) * 1.25; // out one side and in at the other
+    const a = lerp(-1.25, 1.25, k), h = 0.85 + Math.cos(a * 1.2) * 1.1; // out one side and in at the other
     whale.visible = k < 1;
-    whale.scale.setScalar(1.5);
+    whale.scale.setScalar(1.25);
     whale.position.set(Math.sin(a) * h, Math.cos(a) * h, 0.35);
     whale.rotation.z = -a * 1.35;
     const stage = k > 0.84 ? 2 : k > 0.02 ? 1 : 0;
@@ -488,18 +529,29 @@ export function create(ctx) {
       puff(18, v1.copy(whale.position).applyAxisAngle(Y, whaleRig.rotation.y).add(ocean.home), { color: ['#ffffff', '#9fe0ff', '#4fb0f0'], speed: 2.4, size: 0.13, life: 0.9, drag: 1 });
     }
   }, () => { whale.visible = false; ocean.spinUp = 0; });
-  item('gx_planet1', ocean.holder, ocean.r, () => { if (!sched.has('p1')) wet = 0; oceanTrick(); });
+  item('gx_earth', ocean.holder, ocean.r, () => { if (!sched.has('p' + ocean.i)) wet = 0; oceanTrick(); });
 
-  const moonTrick = trick(desert, 'gx_moon', 3.6, (k) => {
-    moonFast = bump(k) * 13;
-    moon.scale.setScalar(1 + bump(k) * 0.7);
-    moon.getWorldPosition(v1);
-    puff(1, v1, { color: ['#ffffff', '#e0b4ff', '#a874e8'], speed: 0.2, size: 0.17, life: 0.9 });
-  }, () => { moonFast = 0; moon.scale.setScalar(1); });
-  item('gx_planet2', desert.holder, desert.r, moonTrick);
-  item('gx_planet2', moon, 0.36, moonTrick);
+  item('gx_moon', moon, 0.3, () => {
+    if (ocean.captured || !sched.play('moon', 3.6, (k) => {
+      moonFast = bump(k) * 13;
+      moon.scale.setScalar(1 + bump(k) * 0.7);
+      moon.getWorldPosition(v1);
+      puff(1, v1, { color: ['#ffffff', '#d8dce8', '#a8c4ff'], speed: 0.2, size: 0.17, life: 0.9 });
+    }, () => { moonFast = 0; moon.scale.setScalar(1); })) return;
+    sfx('gx_moon', ocean.home, 0.9);
+  });
 
-  item('gx_planet3', giant.holder, giant.r, trick(giant, 'gx_storm', 3.4, (k, t) => {
+  item('gx_mars', mars.holder, mars.r, trick(mars, 'gx_dust', 3.6, (k, t) => {
+    const b = bump(k);
+    mars.spinUp = b * 4;
+    dust.visible = k < 1;
+    dust.scale.setScalar(Math.max(b * 1.15, TINY));
+    dust.rotation.y = t * 4.5;
+    mars.holder.scale.setScalar(1 + b * 0.25);
+    if (k < 0.8) puff(1, mars.home, { color: ['#e8a070', '#d07848', '#f4c090'], speed: 1.6, size: 0.17, life: 1, jitter: 1.4, drag: 1 });
+  }, () => { mars.spinUp = 0; dust.visible = false; dust.rotation.y = 0; mars.holder.scale.setScalar(1); }));
+
+  item('gx_jupiter', giant.holder, giant.r, trick(giant, 'gx_storm', 3.4, (k, t) => {
     const b = bump(k);
     giant.spinUp = b * 9;
     giant.holder.scale.set(1 + b * 0.12, 1 - b * 0.12, 1 + b * 0.12);
@@ -508,7 +560,7 @@ export function create(ctx) {
     if (Math.random() < 0.5) puff(1, giant.home, { color: ['#fff27a', '#ffffff', '#f3b070'], speed: 5, size: 0.16, life: 0.9, jitter: 3 });
   }, () => { giant.spinUp = 0; giant.holder.scale.setScalar(1); bolts.visible = false; bolts.rotation.set(0, 0, 0); }));
 
-  item('gx_planet4', ringed.holder, ringed.reach, trick(ringed, 'gx_rings', 4, (k) => {
+  item('gx_saturn', ringed.holder, ringed.reach, trick(ringed, 'gx_rings', 4, (k) => {
     rings.forEach((m, i) => {
       const b = bump(clamp01((k - i * 0.07) / 0.82)), turn = smoothstep(i * 0.07, 0.82 + i * 0.07, k) * TAU;
       m.scale.setScalar(1 + b * (0.35 + i * 0.3));
@@ -528,7 +580,17 @@ export function create(ctx) {
     if (k > 0.1 && k < 0.2) puff(4, ice.home, { color: ['#ffffff', '#a8e6ff', '#7ff0ff'], speed: 5, size: 0.13, life: 1.1, drag: 1 });
     if (k > 0.93 && !iceChimed) { iceChimed = true; sfx('chime', ice.home, 0.6, 1.4); }
   }, () => { burstIce(0); ice.spinUp = 0; iceHeart.visible = false; ice.holder.scale.setScalar(1); });
-  item('gx_planet5', ice.holder, ice.r, () => { if (!sched.has('p5')) iceChimed = false; iceTrick(); });
+  item('gx_uranus', ice.holder, ice.r, () => { if (!sched.has('p' + ice.i)) iceChimed = false; iceTrick(); });
+
+  item('gx_neptune', neptune.holder, neptune.r, trick(neptune, 'gx_wind', 3.8, (k, t) => {
+    const b = bump(k);
+    neptune.spinUp = b * 12;
+    winds.visible = k < 1;
+    winds.scale.set(1 + b * 0.35, 1 + b * 0.1, 1 + b * 0.35);
+    winds.rotation.y = t * 7;
+    neptune.holder.scale.setScalar(1 + b * 0.1);
+    if (k < 0.8) puff(1, v1.copy(neptune.home).addScaledVector(Y, 1.2), { sphere: false, color: ['#ffffff', '#bfe8ff', '#8fb4ff'], speed: 1.6, up: 2, g: 5, size: 0.14, life: 1.2, jitter: 1.8 }); // diamond rain
+  }, () => { neptune.spinUp = 0; winds.visible = false; winds.rotation.y = 0; neptune.holder.scale.setScalar(1); }));
 
   item('gx_star', star, 2.1, () => {
     if (!sched.play('star', 3, (k, t) => {
@@ -714,7 +776,7 @@ export function create(ctx) {
     }
     clouds.rotation.y -= (0.12 + ocean.spinUp) * dt;
     moonA += (0.9 + moonFast) * dt;
-    moon.position.set(Math.cos(moonA) * 2, 0, Math.sin(moonA) * 2);
+    moon.position.set(Math.cos(moonA) * 1.75, 0, Math.sin(moonA) * 1.75);
     belt.rotation.y += (0.03 + beltFast) * dt;
     disc.rotation.z -= 0.012 * dt * (1 + galBoost * 6);
     starBall.rotation.y += 0.12 * dt;
@@ -751,7 +813,7 @@ export function create(ctx) {
     group, presets: PRESETS,
     camera: { pos: [0, 14, 43], target: [0, 2, 0], minDistance: 14, maxDistance: 75, maxPolarAngle: Math.PI - 0.3 },
     fog: { near: 600, far: 1200, color: 'horizon' },
-    joins: ['gx_planet0', 'gx_planet1', 'gx_planet2', 'gx_planet3', 'gx_planet4', 'gx_planet5', 'gx_star', 'gx_blackhole', 'gx_comet', 'gx_ufo', 'gx_pulsar', 'gx_core', 'gx_nebula', 'gx_belt', 'gx_meteor'],
+    joins: ['gx_mercury', 'gx_venus', 'gx_earth', 'gx_moon', 'gx_mars', 'gx_jupiter', 'gx_saturn', 'gx_uranus', 'gx_neptune', 'gx_star', 'gx_blackhole', 'gx_comet', 'gx_ufo', 'gx_pulsar', 'gx_core', 'gx_nebula', 'gx_belt', 'gx_meteor'],
     loopNames: ['gx_pad'],
     sounds: {
       gx_pad: [PAD, 0.1, 0, (s) => {
@@ -770,6 +832,18 @@ export function create(ctx) {
         s.noise({ dur: 1.4, type: 'lowpass', f: [[0, 3400], [1.3, 180]], vol: 0.8, attack: 0.002 });
         s.tone({ at: 1.15, dur: 0.5, f: [[0, 180], [0.4, 900]], vol: 0.6 }); // pop!
         [74, 78, 81, 86].forEach((n, i) => bellish(s, 1.4 + i * 0.09, n, 0.25, 0.7));
+      }],
+      gx_zip: [3, 0.55, 0.03, (s) => {
+        s.tone({ dur: 2.9, type: 'triangle', f: [[0, 220], [1.5, 1100], [2.8, 260]], vib: [12, 25], vol: 0.45, env: [[0.3, 0.6], [1.5, 1], [2.9, 0]] });
+        [0.55, 1.2, 1.75].forEach((at) => s.noise({ at, dur: 0.55, f: [[0, 700], [0.25, 3200], [0.5, 700]], q: 1.4, vol: 0.7, env: [[0.25, 1], [0.55, 0]] }));
+      }],
+      gx_dust: [3.6, 0.6, 0.05, (s) => {
+        s.noise({ dur: 3.5, f: [[0, 260], [1.6, 1100], [3.4, 240]], q: 1.1, vol: 0.9, env: [[1, 1], [2.4, 0.8], [3.5, 0]], flutter: [7, 0.4] });
+        [62, 65, 69, 65].forEach((n, i) => s.tone({ at: 0.5 + i * 0.5, dur: 0.6, type: 'triangle', f: note(n), vib: [6, 8], vol: 0.25 }));
+      }],
+      gx_wind: [3.8, 0.55, 0.04, (s) => {
+        s.noise({ dur: 3.7, f: [[0, 500], [1.2, 2000], [2, 1100], [2.7, 2300], [3.6, 400]], q: 3, vol: 1, env: [[0.8, 1], [2.8, 0.9], [3.7, 0]] });
+        for (let i = 0; i < 14; i++) bellish(s, 0.8 + i * 0.16, [81, 85, 88, 93][i % 4], 0.12, 0.4);
       }],
       gx_lava: [3, 0.8, 0.06, (s) => {
         s.tone({ dur: 2.9, type: 'sawtooth', f: [[0, 48], [0.6, 72], [2.8, 40]], low: 300, vib: [11, 6], vol: 0.8, env: [[0.2, 1], [2, 0.7], [2.9, 0]] });
