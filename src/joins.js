@@ -1,4 +1,4 @@
-// Every button and action, and the digital join it pulses. Keep in step with processor/Beach3D.cs.
+// Every button and action, and the digital join it pulses. Keep in step with processor/TinyWorlds.cs.
 export const JOINS = {
   // global buttons
   'btn:day': 1, 'btn:sunset': 2, 'btn:night': 3, 'btn:spin': 4, 'btn:shadows': 5, 'btn:reset': 6, 'btn:sound': 7, 'btn:mute': 8, 'btn:info': 9, 'menu:open': 10,

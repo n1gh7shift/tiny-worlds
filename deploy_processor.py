@@ -10,7 +10,7 @@ c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
 c.connect(sys.argv[1], username=user, password=pw, look_for_keys=False, allow_agent=False, timeout=15)
 here = os.path.dirname(os.path.abspath(__file__))
 with c.open_sftp() as s:
-    s.put(os.path.join(here, 'processor/bin/Release/net8.0/Beach3D.cpz'), '/program01/Beach3D.cpz', confirm=False)
+    s.put(os.path.join(here, 'processor/bin/Release/net8.0/TinyWorlds.cpz'), '/program01/TinyWorlds.cpz', confirm=False)
 sh = c.invoke_shell(width=200)
 time.sleep(1)
 sh.send('progload -p:1\r')

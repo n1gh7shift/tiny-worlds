@@ -1,5 +1,5 @@
-// Logs every button and action on the 3D beach touchpanel.
-// Watch it live in the processor's text console, or read /user/Beach3D.log.
+// Logs every button and action on the Tiny Worlds touchpanel.
+// Watch it live in the processor's text console, or read /user/TinyWorlds.log.
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -9,7 +9,7 @@ using Crestron.SimplSharpPro.CrestronThread;
 using Crestron.SimplSharpPro.DeviceSupport;
 using Crestron.SimplSharpPro.UI;
 
-namespace Beach3D
+namespace TinyWorlds
 {
     public class ControlSystem : CrestronControlSystem
     {
@@ -160,8 +160,8 @@ namespace Beach3D
             { 734, "Arena dirt" }, { 735, "Stadium sky" },
         };
         const uint VolumeJoin = 1;
-        const string LogPath = "/user/Beach3D.log";
-        const long MaxLogBytes = 1000000; // then it moves to Beach3D.old.log and starts again
+        const string LogPath = "/user/TinyWorlds.log";
+        const long MaxLogBytes = 1000000; // then it moves to TinyWorlds.old.log and starts again
 
         readonly object _lock = new object();
         int _count;
@@ -199,17 +199,17 @@ namespace Beach3D
 
         void Log(string text)
         {
-            var line = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff") + " [Beach3D] " + text;
+            var line = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff") + " [TinyWorlds] " + text;
             CrestronConsole.PrintLine(line);
             lock (_lock)
             {
                 try
                 {
                     var f = new FileInfo(LogPath);
-                    if (f.Exists && f.Length > MaxLogBytes) File.Move(LogPath, "/user/Beach3D.old.log", true);
+                    if (f.Exists && f.Length > MaxLogBytes) File.Move(LogPath, "/user/TinyWorlds.old.log", true);
                     File.AppendAllText(LogPath, line + "\n");
                 }
-                catch (Exception e) { ErrorLog.Error("Beach3D log file: {0}", e.Message); }
+                catch (Exception e) { ErrorLog.Error("TinyWorlds log file: {0}", e.Message); }
             }
         }
     }

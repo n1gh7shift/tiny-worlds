@@ -1,4 +1,4 @@
-"""Load out/beach-3d.ch5z onto a touchpanel, replacing its current project.
+"""Load out/tiny-worlds.ch5z onto a touchpanel, replacing its current project.
 (ch5-cli 2.0.0 deploy fails on Node 26: "isDate is not a function".)
 Usage: python deploy.py <panel-ip> [user]   Password: PANEL_PW env var, or prompted."""
 import getpass, os, sys, time
@@ -9,9 +9,9 @@ c = paramiko.SSHClient()
 c.set_missing_host_key_policy(paramiko.AutoAddPolicy())
 c.connect(host, username=user, password=os.environ.get('PANEL_PW') or getpass.getpass(),
           look_for_keys=False, allow_agent=False, timeout=15)
-src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'beach-3d.ch5z')
+src = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'tiny-worlds.ch5z')
 with c.open_sftp() as s:
-    s.put(src, 'display/beach-3d.ch5z', confirm=False)
+    s.put(src, 'display/tiny-worlds.ch5z', confirm=False)
 sh = c.invoke_shell()
 time.sleep(1)
 sh.send('projectload\r')

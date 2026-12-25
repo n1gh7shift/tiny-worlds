@@ -1,4 +1,4 @@
-# 3D Scenes
+# Tiny Worlds
 
 Twenty-three low-poly 3D scenes you can spin around on a Crestron TSW-1060 / TSW-1070 / TS-1070 touchpanel, which also works as a clock and calendar. Built with three.js, using only CrComLib and WebXPanel from Crestron's CH5 tools, not the CH5 template. Switch scenes from the bottom menu; the old scene freezes and blurs behind a spinner while the next one is built.
 
@@ -32,6 +32,14 @@ Nearly everything reacts to a tap. The light follows the time of day, using sunr
 
 `src/main.js` is a generic **host**: renderer, camera, sky, the cross-fading lighting engine, clock, banner plane, audio, the menu and the scene switcher. Each scene is one file, `src/scenes/<key>.js`, that plugs in through the contract in **`src/scenes/SCENE_API.md`**. Shared helpers live in `src/kit.js`. To add a scene, write `src/scenes/<key>.js`, register it in `src/scenes/index.js`, and add a `[data-scene]` button in `public/index.html`.
 
+## Try it in a browser
+
+```
+npm start
+```
+
+Builds the app and opens `dist/index.html` in the default browser (Windows). No panel or processor is needed. Run `npm ci` first in a fresh clone. Add to the address to jump about: `?scene=dino` opens one scene (the names are the files in `src/scenes/`), and `?webgl1` uses the older graphics mode.
+
 ## Build and load
 
 Needs Node, `ch5-cli` (`npm i -g @crestron/ch5-utilities-cli`) and Python with `paramiko`.
@@ -48,14 +56,14 @@ Build options: `--plane-test` flies the plane every 30 to 45 seconds, `--plane-c
 
 ## Button logging (optional)
 
-`processor/` is a SIMPL# Pro program for a 4-Series processor. It logs every press to the console and to `/user/Beach3D.log`. The panel connects at IPID `0A`, a browser at `03`.
+`processor/` is a SIMPL# Pro program for a 4-Series processor. It logs every press to the console and to `/user/TinyWorlds.log`. The panel connects at IPID `0A`, a browser at `03`.
 
 ```
 dotnet build -c Release processor
 python deploy_processor.py <processor-ip>
 ```
 
-This replaces program slot 1. The login comes from `CP4_AUTH`, as `user:password`. The join numbers are in `src/joins.js` and must match `processor/Beach3D.cs`.
+This replaces program slot 1. The login comes from `CP4_AUTH`, as `user:password`. The join numbers are in `src/joins.js` and must match `processor/TinyWorlds.cs`.
 
 ## Tests
 

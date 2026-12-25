@@ -1,9 +1,10 @@
 {
-  "name": "3dtest",
+  "name": "tiny-worlds",
   "version": "1.0.0",
-  "description": "",
+  "description": "23 tappable 3D scenes, clock and calendar for a Crestron touchpanel",
   "main": "index.js",
   "scripts": {
+    "start": "node build.mjs --no-archive && start dist\\index.html",
     "test": "node test/shots.mjs",
     "build": "node build.mjs"
   },

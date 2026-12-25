@@ -9,7 +9,7 @@ const part = +process.argv[2];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let bad = 0;
 const check = (ok, m) => { if (!ok) bad++; console.log(ok ? 'ok  ' : 'FAIL', m); };
-const js = readFileSync('src/joins.js', 'utf8'), cs = readFileSync('processor/Beach3D.cs', 'utf8');
+const js = readFileSync('src/joins.js', 'utf8'), cs = readFileSync('processor/TinyWorlds.cs', 'utf8');
 const JOINS = Object.fromEntries([...js.split('};')[0].matchAll(/'?([\w:]+)'?: (\d+)/g)].map((m) => [m[1], +m[2]]));
 const known = [...cs.matchAll(/\{ (\d+), "/g)].map((m) => +m[1]);
 check(JSON.stringify(Object.values(JOINS).sort()) === JSON.stringify(known.sort()), `${known.length} joins match the processor program`);

@@ -1,9 +1,9 @@
-// Build: bundle the scene, copy page + Crestron libs into dist/, archive to out/beach-3d.ch5z
+// Build: bundle the scene, copy page + Crestron libs into dist/, archive to out/tiny-worlds.ch5z
 import { build } from 'esbuild';
 import { cpSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 
-const PROJECT = 'beach-3d';
+const PROJECT = 'tiny-worlds';
 const check = process.argv.includes('--plane-check');
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/lib', { recursive: true });
