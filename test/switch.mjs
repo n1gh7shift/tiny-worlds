@@ -1,11 +1,12 @@
 // Integration test: load the real build, open the menu, switch through every scene via the
 // picker, screenshot each, and check the switch worked and nothing errored.
-// Usage: node test/switch.mjs [outDir] [query, e.g. webgl1]   (default preview-shots/switch)
+// Usage: node test/switch.mjs [outDir] [webgl1|mali]   (default preview-shots/switch)
+// mali: WebGL 1 with only what the TSW-1060's graphics chip can do.
 import puppeteer from 'puppeteer-core';
 import { pathToFileURL } from 'node:url';
 import { resolve, join } from 'node:path';
 import { mkdirSync, readFileSync } from 'node:fs';
-import { prepare, swipeUp, wait } from './helper.mjs';
+import { prepare, swipeUp, wait, likeMali } from './helper.mjs';
 
 const outDir = resolve(process.argv[2] || 'preview-shots/switch');
 mkdirSync(outDir, { recursive: true });
@@ -15,9 +16,11 @@ const browser = await puppeteer.launch({ executablePath: 'C:\\Program Files\\Goo
 const page = await browser.newPage();
 let bad = 0;
 page.on('pageerror', (e) => { bad++; console.log('PAGE ERROR:', e.message); });
-page.on('console', (m) => { if (m.type() === 'error') console.log('console.error:', m.text()); });
+page.on('console', (m) => { if (m.type() === 'error') { if (/THREE|WebGL/.test(m.text())) bad++; console.log('console.error:', m.text()); } });
 await prepare(page, '2026-12-22T12:00:00');
-await page.goto(pathToFileURL(resolve('dist/index.html')).href + (process.argv[3] ? '?' + process.argv[3] : ''));
+const mode = process.argv[3];
+if (mode === 'mali') await likeMali(page);
+await page.goto(pathToFileURL(resolve('dist/index.html')).href + (mode ? '?webgl1' : ''));
 const loaded = () => page.waitForFunction(() => window.__scene && !window.__scene.loading, { timeout: 20000 });
 await loaded(); await wait(1000);
 

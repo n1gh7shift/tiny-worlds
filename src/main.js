@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { createAudio } from './audio.js';
+import { emulateInstancing } from './instancing.js';
 import { timeOfDay, timeText, dateText } from './daytime.js';
 import { createPlane } from './plane.js';
 import { press as sendPress, sendVolume } from './joins.js';
@@ -91,6 +92,7 @@ function makeSky() {
 // ---------------------------------------------------------------- app
 function init() {
   const canvas = $('scene');
+  emulateInstancing(canvas); // only does anything on a chip that can't draw instances itself
   let renderer;
   if (params.has('webgl1')) {
     const context = canvas.getContext('webgl', { antialias: true });
@@ -500,7 +502,7 @@ function init() {
       frames = 0;
       if (t > 3) measured = fps;
       fpsTime = 0;
-      stats.textContent = `${fps} fps · ${canvas.width}×${canvas.height} · ${glVersion} · ${active.key} · ${audio.state()}${link ? ' · ' + link : ''} · ${gpu}`;
+      stats.textContent = `${fps} fps · ${canvas.width}×${canvas.height} · ${glVersion}${gl.instancingEmulated ? ' (copies drawn singly)' : ''} · ${active.key} · ${audio.state()}${link ? ' · ' + link : ''} · ${gpu}`;
     }
   }
   endLoading(0);
