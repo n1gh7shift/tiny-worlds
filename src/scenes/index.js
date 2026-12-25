@@ -16,6 +16,9 @@ import { create as savannah } from './savannah.js';
 import { create as dino } from './dino.js';
 import { create as toys } from './toys.js';
 import { create as construction } from './construction.js';
+import { create as pirate } from './pirate.js';
+import { create as farm } from './farm.js';
+import { create as haunted } from './haunted.js';
 
 export const SCENES = {
   beach: { create: beach, title: 'Beach' },
@@ -34,5 +37,8 @@ export const SCENES = {
   dino: { create: dino, title: 'Dinosaurs' },
   toys: { create: toys, title: 'Toy Room' },
   construction: { create: construction, title: 'Construction' },
+  pirate: { create: pirate, title: 'Pirates' },
+  farm: { create: farm, title: 'Farm' },
+  haunted: { create: haunted, title: 'Haunted Hill' },
 };
 export const DEFAULT_SCENE = 'beach';

@@ -11,7 +11,7 @@ export const JOINS = {
   // scene switches
   'scene:beach': 61, 'scene:winter': 62, 'scene:space': 63, 'scene:forest': 64, 'scene:city': 65, 'scene:reef': 66,
   'scene:rainbow': 67, 'scene:galaxy': 68, 'scene:candy': 69, 'scene:northpole': 70,
-  'scene:park': 71, 'scene:jungle': 72, 'scene:savannah': 73, 'scene:dino': 74, 'scene:toys': 75, 'scene:construction': 76,
+  'scene:park': 71, 'scene:jungle': 72, 'scene:savannah': 73, 'scene:dino': 74, 'scene:toys': 75, 'scene:construction': 76, 'scene:pirate': 77, 'scene:farm': 78, 'scene:haunted': 79,
   // shared props across the new scenes
   tree0: 100, tree1: 101, tree2: 102, tree3: 103, tree4: 104, pine0: 105, pine1: 106,
   // winter
@@ -80,6 +80,18 @@ export const JOINS = {
   cs_building: 500, cs_excavator: 501, cs_truck: 502, cs_dozer: 503, cs_mole: 504, cs_mixer: 505, cs_roller: 506, cs_forklift: 507, cs_crane: 508,
   cs_piano: 509, cs_wrecker: 510, cs_wall: 511, cs_hut: 512, cs_loo: 513, cs_tea: 514, cs_worker: 515, cs_dog: 516, cs_cones: 517, cs_barrier: 518,
   cs_pipes: 519, cs_sign: 520, cs_floodlight: 521, cs_puddle: 522, cs_ground: 523,
+  // pirate
+  pi_ship0: 530, pi_ship1: 531, pi_sails0: 532, pi_sails1: 533, pi_captain0: 534, pi_captain1: 535, pi_lookout: 536, pi_swinger: 537, pi_swabber: 538,
+  pi_pulley: 539, pi_kraken: 540, pi_treasure: 541, pi_parrot: 542, pi_tavern: 543, pi_cave: 544, pi_rowboat: 545, pi_sharks: 546, pi_bottle: 547,
+  pi_barrel: 548, pi_palm: 549, pi_crab: 550, pi_gull: 551, pi_ghosts: 552, pi_sea: 553, pi_cliff: 554, pi_sky: 555,
+  // farm
+  fm_cow: 560, fm_pig: 561, fm_horse: 562, fm_sheep: 563, fm_dog: 564, fm_goat: 565, fm_hen: 566, fm_rooster: 567, fm_duck: 568, fm_cat: 569,
+  fm_fox: 570, fm_owl: 571, fm_people: 572, fm_scarecrow: 573, fm_tractor: 574, fm_field: 575, fm_barn: 576, fm_house: 577, fm_silo: 578,
+  fm_windmill: 579, fm_pumpkin: 580, fm_veg: 581, fm_tree: 582, fm_pond: 583, fm_ground: 584, fm_sky: 585,
+  // haunted
+  hh_clock: 590, hh_house: 591, hh_door: 592, hh_window: 593, hh_organ: 594, hh_band: 595, hh_pumpkins: 596, hh_cauldron: 597, hh_witch: 598,
+  hh_armour: 599, hh_cat: 600, hh_spider: 601, hh_bats: 602, hh_gate: 603, hh_grave: 604, hh_maze: 605, hh_coach: 606, hh_flora: 607, hh_pip: 608,
+  hh_shady: 609, hh_gramps: 610, hh_lantern: 611, hh_tree: 612, hh_ground: 613,
 };
 export const VOLUME_JOIN = 1; // analog, 0-100, sent when the slider is let go
 

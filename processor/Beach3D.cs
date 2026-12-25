@@ -13,7 +13,7 @@ namespace Beach3D
 {
     public class ControlSystem : CrestronControlSystem
     {
-        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-76) say which
+        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-79) say which
         // scene is active, so the generic prop joins (100+) that several scenes share read in context.
         static readonly Dictionary<uint, string> Actions = new Dictionary<uint, string>
         {
@@ -30,7 +30,7 @@ namespace Beach3D
             // scene switches
             { 61, "Scene: Beach" }, { 62, "Scene: Winter" }, { 63, "Scene: Space" }, { 64, "Scene: Forest" }, { 65, "Scene: City" }, { 66, "Scene: Reef" },
             { 67, "Scene: Rainbow" }, { 68, "Scene: Galaxy" }, { 69, "Scene: Candy" }, { 70, "Scene: North Pole" },
-            { 71, "Scene: Theme Park" }, { 72, "Scene: Jungle" }, { 73, "Scene: Savannah" }, { 74, "Scene: Dinosaurs" }, { 75, "Scene: Toy Room" }, { 76, "Scene: Construction" },
+            { 71, "Scene: Theme Park" }, { 72, "Scene: Jungle" }, { 73, "Scene: Savannah" }, { 74, "Scene: Dinosaurs" }, { 75, "Scene: Toy Room" }, { 76, "Scene: Construction" }, { 77, "Scene: Pirates" }, { 78, "Scene: Farm" }, { 79, "Scene: Haunted Hill" },
             // shared props across the new scenes
             { 100, "Tree 1" }, { 101, "Tree 2" }, { 102, "Tree 3" }, { 103, "Tree 4" }, { 104, "Tree 5" }, { 105, "Pine 1" }, { 106, "Pine 2" },
             // winter
@@ -117,6 +117,23 @@ namespace Beach3D
             { 506, "Road roller" }, { 507, "Forklift" }, { 508, "Tower crane" }, { 509, "Piano" }, { 510, "Wrecking ball" }, { 511, "Brick wall" },
             { 512, "Site hut" }, { 513, "Portable toilet" }, { 514, "Tea table" }, { 515, "Worker" }, { 516, "Site dog" }, { 517, "Traffic cones" },
             { 518, "Barriers" }, { 519, "Pipes" }, { 520, "Site sign" }, { 521, "Floodlights" }, { 522, "Puddle" }, { 523, "Mud" },
+            // pirate
+            { 530, "Soggy Biscuit" }, { 531, "Grumpy Gherkin" }, { 532, "Biscuit sails" }, { 533, "Gherkin sails" }, { 534, "Biscuit captain" }, { 535, "Gherkin captain" },
+            { 536, "Pirate lookout" }, { 537, "Rope swinger" }, { 538, "Deck swabber" }, { 539, "Pulley pirates" }, { 540, "Kraken" }, { 541, "Treasure dig" },
+            { 542, "Parrot" }, { 543, "Leaky Ladle tavern" }, { 544, "Smugglers' cave" }, { 545, "Rowing boat" }, { 546, "Sharks" }, { 547, "Message in a bottle" },
+            { 548, "Floating barrel" }, { 549, "Pirate palm" }, { 550, "Pirate crab" }, { 551, "Pirate gull" }, { 552, "Friendly ghosts" }, { 553, "Lagoon" },
+            { 554, "Cove cliffs" }, { 555, "Pirate sky" },
+            // farm
+            { 560, "Cow" }, { 561, "Pig" }, { 562, "Horse" }, { 563, "Sheep" }, { 564, "Sheepdog" }, { 565, "Goat" },
+            { 566, "Hen" }, { 567, "Rooster" }, { 568, "Farm ducks" }, { 569, "Barn cat" }, { 570, "Farm fox" }, { 571, "Farm owl" },
+            { 572, "Farm people" }, { 573, "Scarecrow" }, { 574, "Tractor" }, { 575, "Field" }, { 576, "Barn dance" }, { 577, "Farmhouse" },
+            { 578, "Silo" }, { 579, "Windmill" }, { 580, "Giant pumpkin" }, { 581, "Vegetable patch" }, { 582, "Farm tree" }, { 583, "Farm pond" },
+            { 584, "Farm grass" }, { 585, "Farm sky" },
+            // haunted
+            { 590, "Clock tower (midnight ball)" }, { 591, "Haunted house" }, { 592, "Haunted front door" }, { 593, "Haunted window" }, { 594, "Pipe organ" }, { 595, "Skeleton band" },
+            { 596, "Pumpkin choir" }, { 597, "Cauldron" }, { 598, "Witch" }, { 599, "Suit of armour" }, { 600, "Haunted cat" }, { 601, "Spider" },
+            { 602, "Bats" }, { 603, "Haunted gate" }, { 604, "Headstone" }, { 605, "Hedge maze" }, { 606, "Snail coach" }, { 607, "Dusting ghost" },
+            { 608, "Little ghost" }, { 609, "Lampshade ghost" }, { 610, "Sleeping ghost" }, { 611, "Haunted lantern" }, { 612, "Haunted tree" }, { 613, "Haunted ground" },
         };
         const uint VolumeJoin = 1;
         const string LogPath = "/user/Beach3D.log";
