@@ -1,5 +1,5 @@
 // Deep space: a grand spiral galaxy turning behind a toy solar system. The eight planets in
-// their real order (sizes and distances squashed to fit), the Sun, an asteroid belt, a black hole that swallows a planet and spits it back, a comet, a pulsar,
+// their real order (sizes and distances squashed to fit), Pluto, the Sun, an asteroid belt, a black hole that swallows a planet and spits it back, a comet, a pulsar,
 // a flying saucer and a nebula all react to a tap; empty sky gives a shooting star.
 //
 // Kept cheap for a Mali-450: the galaxy is two Points objects and one textured disc turned as
@@ -255,7 +255,7 @@ export function create(ctx) {
   function planet(orbit, angle, speed, r, tiltZ, spin, reach = r) {
     const holder = new THREE.Group(), tilt = new THREE.Group(), body = new THREE.Group();
     tilt.rotation.z = tiltZ; tilt.add(body); holder.add(tilt); group.add(holder);
-    const p = { i: planets.length, orbit, angle, speed, r, reach, spin, spinUp: 0, holder, tilt, body, home: new THREE.Vector3(), captured: false };
+    const p = { i: planets.length, orbit, angle, speed, r, reach, spin, spinUp: 0, lean: 0, holder, tilt, body, home: new THREE.Vector3(), captured: false };
     planets.push(p);
     return p;
   }
@@ -396,11 +396,30 @@ export function create(ctx) {
   })), plain());
   winds.visible = false;
 
+  // Pluto: a dwarf planet, tiny, on a tilted orbit, with its pale heart on one side
+  const pluto = planet(35, 5.5, 0.011, 0.46, 0.2, -0.1);
+  pluto.lean = 0.21;
+  add(pluto.body, paint(sphere(0.46, 3), (c) => {
+    const n = vnoise(c.x * 6 + 70, c.z * 6 + c.y * 6 + 70);
+    return jit(C(n > 0.6 ? '#8a4c34' : n > 0.38 ? '#c08a62' : '#d8b288'), 0.05);
+  }), litMat);
+  { // the heart: laid on the surface, and unlit so it shows on the shady side too
+    const at = (k, i) => {
+      const a = (i / 32) * TAU, x = Math.sin(a) ** 3 * 0.27 * k, y = ((13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 16) * 0.27 * k;
+      return [x, y, Math.sqrt(0.482 ** 2 - x * x - y * y)];
+    };
+    const pos = [];
+    for (let r = 0; r < 4; r++) for (let i = 0; i < 32; i++) { const [a, b, c, d] = [at(r / 4, i), at((r + 1) / 4, i), at((r + 1) / 4, i + 1), at(r / 4, i + 1)]; pos.push(...a, ...c, ...b, ...a, ...d, ...c); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+    add(pluto.body, prep(g, C('#ffe9d2')), plain());
+  }
+  const along = (p, a, v) => v.set(Math.cos(a) * p.orbit, -Math.sin(a) * Math.sin(p.lean) * p.orbit, Math.sin(a) * Math.cos(p.lean) * p.orbit);
+
   // orbit lines: one draw call
   const lineMat = new THREE.LineBasicMaterial({ fog: false, transparent: true, opacity: 0.55, depthWrite: false });
   {
     const pos = [];
-    for (const p of planets) for (let i = 0; i < 96; i++) for (const k of [i, i + 1]) { const a = (k / 96) * TAU; pos.push(Math.cos(a) * p.orbit, 0, Math.sin(a) * p.orbit); }
+    for (const p of planets) for (let i = 0; i < 96; i++) for (const k of [i, i + 1]) { pos.push(...along(p, (k / 96) * TAU, new THREE.Vector3())); }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     group.add(new THREE.LineSegments(g, lineMat));
@@ -592,6 +611,16 @@ export function create(ctx) {
     if (k < 0.8) puff(1, v1.copy(neptune.home).addScaledVector(Y, 1.2), { sphere: false, color: ['#ffffff', '#bfe8ff', '#8fb4ff'], speed: 1.6, up: 2, g: 5, size: 0.14, life: 1.2, jitter: 1.8 }); // diamond rain
   }, () => { neptune.spinUp = 0; winds.visible = false; winds.rotation.y = 0; neptune.holder.scale.setScalar(1); }));
 
+  item('gx_pluto', pluto.holder, pluto.r, trick(pluto, 'gx_puff', 4.2, (k, t) => { // puffs itself up to planet size, very proud, then goes down like a balloon
+    const up = smoothstep(0, 0.32, k), down = smoothstep(0.62, 0.95, k), size = 1 + 3.6 * up * (1 - down);
+    const wob = Math.sin(t * 30) * 0.07 * bump((k - 0.6) / 0.38), turn = faceCamera(camera, pluto.home.x, pluto.home.z) - pluto.body.rotation.y;
+    pluto.body.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * 0.12; // shows off its heart
+    pluto.holder.scale.set(size * (1 + wob), size * (1 - wob), size * (1 + wob));
+    pluto.tilt.rotation.z = 0.2 + Math.sin(t * 9) * 0.12 * bump((k - 0.3) / 0.35);
+    if (k > 0.3 && k < 0.5) puff(1, pluto.home, { color: ['#ff7aa8', '#ffc0d4', '#fff4e4'], speed: 3.5, size: 0.17, life: 1.1, jitter: 1.5, drag: 1 });
+    if (k > 0.62 && k < 0.95) puff(1, pluto.home, { color: ['#ffffff', '#dcb890'], speed: 2.5, size: 0.13, life: 0.6 });
+  }, () => { pluto.holder.scale.setScalar(1); pluto.tilt.rotation.z = 0.2; }));
+
   item('gx_star', star, 2.1, () => {
     if (!sched.play('star', 3, (k, t) => {
       const b = bump(k);
@@ -770,7 +799,7 @@ export function create(ctx) {
   function update(dt, t) {
     for (const p of planets) {
       p.angle += p.speed * dt;
-      p.home.set(Math.cos(p.angle) * p.orbit, 0, Math.sin(p.angle) * p.orbit);
+      along(p, p.angle, p.home);
       if (!p.captured) p.holder.position.copy(p.home);
       p.body.rotation.y += (p.spin + p.spinUp) * dt;
     }
@@ -813,7 +842,7 @@ export function create(ctx) {
     group, presets: PRESETS,
     camera: { pos: [0, 14, 43], target: [0, 2, 0], minDistance: 14, maxDistance: 75, maxPolarAngle: Math.PI - 0.3 },
     fog: { near: 600, far: 1200, color: 'horizon' },
-    joins: ['gx_mercury', 'gx_venus', 'gx_earth', 'gx_moon', 'gx_mars', 'gx_jupiter', 'gx_saturn', 'gx_uranus', 'gx_neptune', 'gx_star', 'gx_blackhole', 'gx_comet', 'gx_ufo', 'gx_pulsar', 'gx_core', 'gx_nebula', 'gx_belt', 'gx_meteor'],
+    joins: ['gx_mercury', 'gx_venus', 'gx_earth', 'gx_moon', 'gx_mars', 'gx_jupiter', 'gx_saturn', 'gx_uranus', 'gx_neptune', 'gx_pluto', 'gx_star', 'gx_blackhole', 'gx_comet', 'gx_ufo', 'gx_pulsar', 'gx_core', 'gx_nebula', 'gx_belt', 'gx_meteor'],
     loopNames: ['gx_pad'],
     sounds: {
       gx_pad: [PAD, 0.1, 0, (s) => {
@@ -840,6 +869,12 @@ export function create(ctx) {
       gx_dust: [3.6, 0.6, 0.05, (s) => {
         s.noise({ dur: 3.5, f: [[0, 260], [1.6, 1100], [3.4, 240]], q: 1.1, vol: 0.9, env: [[1, 1], [2.4, 0.8], [3.5, 0]], flutter: [7, 0.4] });
         [62, 65, 69, 65].forEach((n, i) => s.tone({ at: 0.5 + i * 0.5, dur: 0.6, type: 'triangle', f: note(n), vib: [6, 8], vol: 0.25 }));
+      }],
+      gx_puff: [4.2, 0.55, 0.03, (s) => {
+        s.tone({ dur: 1.4, type: 'triangle', f: [[0, 150], [1.3, 640]], vib: [9, 12], vol: 0.5, env: [[0.2, 0.7], [1.2, 1], [1.4, 0]] });
+        [69, 73, 76, 81].forEach((n, i) => bellish(s, 1.4 + i * 0.13, n, 0.3, 0.9));
+        s.tone({ at: 2.6, dur: 1.4, type: 'sawtooth', f: [[0, 420], [0.7, 240], [1.35, 90]], low: 900, vib: [24, 60], vol: 0.4, env: [[0.05, 1], [1.1, 0.7], [1.4, 0]] });
+        s.noise({ at: 2.6, dur: 1.4, f: [[0, 1800], [1.3, 500]], q: 1, vol: 0.35, env: [[0.05, 1], [1.4, 0]], flutter: [24, 0.5] });
       }],
       gx_wind: [3.8, 0.55, 0.04, (s) => {
         s.noise({ dur: 3.7, f: [[0, 500], [1.2, 2000], [2, 1100], [2.7, 2300], [3.6, 400]], q: 3, vol: 1, env: [[0.8, 1], [2.8, 0.9], [3.7, 0]] });

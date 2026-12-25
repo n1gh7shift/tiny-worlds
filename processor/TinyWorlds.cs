@@ -58,7 +58,7 @@ namespace TinyWorlds
             // galaxy
             { 200, "Mercury" }, { 201, "Venus" }, { 202, "Earth" }, { 203, "Mars" }, { 204, "Jupiter" }, { 205, "Saturn" },
             { 206, "Sun" }, { 207, "Black hole" }, { 208, "Comet" }, { 209, "UFO" }, { 210, "Pulsar" }, { 211, "Galaxy core" },
-            { 212, "Nebula" }, { 213, "Asteroid belt" }, { 214, "Shooting star" }, { 215, "Uranus" }, { 216, "Neptune" }, { 217, "Moon" },
+            { 212, "Nebula" }, { 213, "Asteroid belt" }, { 214, "Shooting star" }, { 215, "Uranus" }, { 216, "Neptune" }, { 217, "Moon" }, { 218, "Pluto" },
             // candy
             { 220, "Giant lollipop" }, { 221, "Chocolate pond" }, { 222, "Gingerbread house" }, { 223, "Candy train" }, { 224, "Jelly bear" }, { 225, "Gingerbread person 1" },
             { 226, "Gingerbread person 2" }, { 227, "Cupcake" }, { 228, "Doughnut" }, { 229, "Ice-cream trees" }, { 230, "Candyfloss cloud 1" }, { 231, "Candyfloss cloud 2" },

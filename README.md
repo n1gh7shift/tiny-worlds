@@ -13,7 +13,7 @@ Twenty-four low-poly 3D scenes you can spin around on a Crestron TSW-1060 / TSW-
 - **City** — a harbour city with an elevated train, traffic, a park, theatre, blimp and a night of windows and neon.
 - **Reef** — an underwater reef with a treasure chest, octopus, clam, fish schools, a turtle and bioluminescence.
 - **Rainbow** — the Sky Carnival Grand Prix: ten original racers on a rainbow track in space, with prism power-ups, overtaking, a position board and photo finishes.
-- **Galaxy** — a spiral galaxy, the solar system with all eight planets in order, a black hole that swallows planets, a comet and a UFO.
+- **Galaxy** — a spiral galaxy, the solar system with all eight planets in order plus Pluto, a black hole that swallows planets, a comet and a UFO.
 - **Candy** — swirl lollipops that play a scale, candy canes, a gingerbread house, a chocolate pond and a candy train.
 - **North Pole** — Santa's village with a lit tree, elves, presents and a sleigh that flies. It says Merry Christmas from 24 to 26 December.
 - **Theme Park** — a roller coaster with a loop, a carousel, drop tower, pirate ship, teacups and fireworks.
