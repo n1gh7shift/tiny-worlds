@@ -13,7 +13,7 @@ namespace Beach3D
 {
     public class ControlSystem : CrestronControlSystem
     {
-        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-70) say which
+        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-73) say which
         // scene is active, so the generic prop joins (100+) that several scenes share read in context.
         static readonly Dictionary<uint, string> Actions = new Dictionary<uint, string>
         {
@@ -30,6 +30,7 @@ namespace Beach3D
             // scene switches
             { 61, "Scene: Beach" }, { 62, "Scene: Winter" }, { 63, "Scene: Space" }, { 64, "Scene: Forest" }, { 65, "Scene: City" }, { 66, "Scene: Reef" },
             { 67, "Scene: Rainbow" }, { 68, "Scene: Galaxy" }, { 69, "Scene: Candy" }, { 70, "Scene: North Pole" },
+            { 71, "Scene: Theme Park" }, { 72, "Scene: Jungle" }, { 73, "Scene: Savannah" },
             // shared props across the new scenes
             { 100, "Tree 1" }, { 101, "Tree 2" }, { 102, "Tree 3" }, { 103, "Tree 4" }, { 104, "Tree 5" }, { 105, "Pine 1" }, { 106, "Pine 2" },
             // winter
@@ -42,9 +43,9 @@ namespace Beach3D
             { 131, "Bush 2 (bird)" }, { 132, "Log / stump" }, { 133, "Ground" }, { 134, "Rock" },
             // city
             { 135, "Ferris wheel" }, { 136, "Fountain" },
-            { 137, "Building 1" }, { 138, "Building 2" }, { 139, "Building 3" }, { 140, "Building 4" }, { 141, "Building 5" }, { 142, "Building 6" }, { 143, "Building 7" }, { 144, "Building 8" },
-            { 145, "Car 1" }, { 146, "Car 2" }, { 147, "Car 3" }, { 148, "Car 4" },
-            { 149, "Street lamps" }, { 150, "Traffic light 1" }, { 151, "Traffic light 2" }, { 152, "Neon sign 1" }, { 153, "Neon sign 2" }, { 154, "Food cart" }, { 155, "Street" },
+            { 137, "Art-deco tower" }, { 138, "Glass tower" }, { 139, "City hall" }, { 140, "Building site" }, { 141, "Theatre" }, { 142, "Cafe" }, { 143, "Walk-ups" }, { 144, "Hotel" },
+            { 145, "Car" }, { 146, "Taxi" }, { 147, "Bus" }, { 148, "Fire engine" },
+            { 149, "Street lamps" }, { 150, "Traffic light 1" }, { 151, "Traffic light 2" }, { 152, "Hotel sign" }, { 153, "Roxy sign" }, { 154, "Food cart" }, { 155, "Street" },
             // reef
             { 156, "Treasure chest" }, { 157, "Octopus" }, { 158, "Clam (pearl)" }, { 159, "Anemone 1" }, { 160, "Anemone 2" }, { 161, "Anemone 3" },
             { 162, "Sea turtle" }, { 163, "Starfish" }, { 164, "Eel" }, { 165, "Amphora" }, { 166, "Fish school" }, { 167, "Open water (bubbles)" },
@@ -69,6 +70,36 @@ namespace Beach3D
             { 262, "Red-nosed reindeer" }, { 263, "Reindeer" }, { 264, "Workshop" }, { 265, "Workshop clock" }, { 266, "North Pole" }, { 267, "Toy train" },
             { 268, "Penguin 1" }, { 269, "Penguin 2" }, { 270, "Stable" }, { 271, "Cottage 1" }, { 272, "Cottage 2" }, { 273, "Lamp posts" },
             { 274, "North Pole snow" },
+            // theme park
+            { 280, "Roller coaster" }, { 281, "Carousel" }, { 282, "Drop tower" }, { 283, "Pirate ship" }, { 284, "Chair swings" }, { 285, "Flower wheel" },
+            { 286, "Teacups" }, { 287, "Popcorn stall" }, { 288, "Ice cream stall" }, { 289, "Balloon seller" }, { 290, "High striker" }, { 291, "Entrance arch" },
+            { 292, "Hot-air balloon" }, { 293, "Crowd" }, { 294, "Park ground" },
+            // jungle
+            { 300, "Swinging monkey" }, { 301, "Hanging monkey" }, { 302, "Banana monkey" }, { 303, "Mother monkey" }, { 304, "Temple monkey" }, { 305, "Gorilla" },
+            { 306, "Jungle elephant" }, { 307, "Tiger" }, { 308, "Sloth" }, { 309, "Snake" }, { 310, "Crocodile" }, { 311, "Tree frog" },
+            { 312, "Toucan" }, { 313, "Red macaw" }, { 314, "Blue macaw" }, { 315, "Butterfly" }, { 316, "Waterfall" }, { 317, "Temple" },
+            { 318, "Jungle flowers" }, { 319, "Jungle tree 1" }, { 320, "Jungle tree 2" }, { 321, "Banana plants" }, { 322, "Jungle bush" }, { 323, "Glowing mushrooms" },
+            { 324, "Rope bridge" }, { 325, "River" }, { 326, "Jungle ground" },
+            // savannah
+            { 330, "Zebra 1" }, { 331, "Zebra 2" }, { 332, "Zebra 3" }, { 333, "Zebra 4" }, { 334, "Wildebeest" }, { 335, "Zebra foal" },
+            { 336, "Lion" }, { 337, "Lioness" }, { 338, "Lion cub" }, { 339, "Elephant 1" }, { 340, "Elephant 2" }, { 341, "Elephant calf" },
+            { 342, "Giraffe 1" }, { 343, "Giraffe 2" }, { 344, "Rhino" }, { 345, "Hippo 1" }, { 346, "Hippo 2" }, { 347, "Meerkats" },
+            { 348, "Cheetah" }, { 349, "Ostrich" }, { 350, "Flamingos" }, { 351, "Eagle" }, { 352, "Warthogs" }, { 353, "Baobab" },
+            { 354, "Acacia" }, { 355, "Termite mound" }, { 356, "Savannah campfire" }, { 357, "Waterhole" }, { 358, "Savannah ground" },
+            // winter, more
+            { 360, "Skater" }, { 361, "Sledging child" }, { 362, "Gondolas" }, { 363, "Winter fox" }, { 364, "Hare" }, { 365, "Winter owl" },
+            { 366, "Winter deer" }, { 367, "Frozen waterfall" }, { 368, "Winter bridge" }, { 369, "Winter lanterns" }, { 370, "Log splitting" }, { 371, "Fire pit" },
+            { 372, "Mountain yodel" }, { 373, "Aurora" },
+            // space, more
+            { 380, "Greenhouse" }, { 381, "Observatory" }, { 382, "Lab" }, { 383, "Lander" }, { 384, "Mining rig" }, { 385, "Fuel tanks" },
+            { 386, "Golfer" }, { 387, "Jetpack astronaut" }, { 388, "Pad marshal" }, { 389, "Moonbase lights" }, { 390, "Satellite" }, { 391, "Moon shooting star" },
+            // forest, more
+            { 400, "Great oak" }, { 401, "Treehouse (raccoon)" }, { 402, "Rope swing" }, { 403, "Forest owl" }, { 404, "Tent (bear cub)" }, { 405, "Forest fox" },
+            { 406, "Squirrel" }, { 407, "Hedgehog" }, { 408, "Rabbits" }, { 409, "Badger" }, { 410, "Ducks" }, { 411, "Stream" },
+            { 412, "Forest lanterns" }, { 413, "Leaf pile" }, { 414, "Forest birds" },
+            // city, more
+            { 420, "Elevated train" }, { 421, "Helicopter" }, { 422, "Blimp" }, { 423, "Crane" }, { 424, "Clock tower" }, { 425, "Ferry / tug" },
+            { 426, "Sailboat" }, { 427, "Suspension bridge" }, { 428, "Billboard" }, { 429, "Pedestrian" }, { 430, "Pigeons" }, { 431, "Harbour" },
         };
         const uint VolumeJoin = 1;
         const string LogPath = "/user/Beach3D.log";

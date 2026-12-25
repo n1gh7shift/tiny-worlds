@@ -256,7 +256,7 @@ export function create(ctx) {
   add('chest', chest, openChest, 1.2);
   function openChest() {
     if (sched.has('chest')) return;
-    audio.play('creak', chest.position);
+    audio.play('rf_creak', chest.position);
     sched.play('chest', 4.2, (k, t) => {
       const open = t < 3.3 ? smoothstep(0, 0.5, t) : smoothstep(0, 0.6, 3.9 - t);
       chest.userData.lid.rotation.x = -open * 1.25;
@@ -360,7 +360,7 @@ export function create(ctx) {
   add('clam', clam, openClam, 0.4);
   function openClam() {
     if (sched.has('clam')) return;
-    audio.play('creak', clam.position, 0.7, 1.3);
+    audio.play('rf_creak', clam.position, 0.7, 1.3);
     sched.play('clam', 3.6, (k, t) => {
       const open = t < 2.7 ? smoothstep(0, 0.6, t) : smoothstep(0, 0.5, 3.3 - t);
       clam.userData.top.rotation.x = -open * 0.9;
@@ -652,7 +652,7 @@ export function create(ctx) {
         s.noise({ at: 0.5, dur: 6, type: 'lowpass', f: [[0, 110], [3, 260], [6, 110]], q: 0.6, vol: 0.4, env: [[2, 1], [5, 0.6], [6, 0]] });
       }],
       whale: [3.4, 0.4, 0.05, (s) => s.tone({ dur: 3.2, type: 'sine', f: [[0, 90], [0.7, 210], [1.7, 165], [3.1, 80]], vib: [5, 7], vol: 0.9, env: [[0.3, 0.9], [2.5, 0.7], [3.1, 0]] })],
-      creak: [0.9, 0.5, 0.1, (s) => { s.tone({ dur: 0.8, type: 'sawtooth', f: [[0, 130], [0.75, 72]], low: 520, vib: [14, 11], vol: 0.7, env: [[0.1, 0.8], [0.7, 0.5], [0.8, 0]] }); s.noise({ dur: 0.8, f: 640, q: 2, vol: 0.3, attack: 0.1 }); }],
+      rf_creak: [0.9, 0.5, 0.1, (s) => { s.tone({ dur: 0.8, type: 'sawtooth', f: [[0, 130], [0.75, 72]], low: 520, vib: [14, 11], vol: 0.7, env: [[0.1, 0.8], [0.7, 0.5], [0.8, 0]] }); s.noise({ dur: 0.8, f: 640, q: 2, vol: 0.3, attack: 0.1 }); }],
       blub: [0.32, 0.5, 0.15, (s) => { s.tone({ dur: 0.2, f: [[0, 300], [0.18, 540]], vol: 0.7 }); s.tone({ at: 0.06, dur: 0.1, f: [[0, 500], [0.08, 900]], vol: 0.3 }); }],
       ink: [0.9, 0.5, 0.05, (s) => s.noise({ dur: 0.8, type: 'lowpass', f: [[0, 950], [0.7, 200]], vol: 0.85, env: [[0.05, 1], [0.8, 0]] })],
     },

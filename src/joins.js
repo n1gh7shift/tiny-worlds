@@ -11,6 +11,7 @@ export const JOINS = {
   // scene switches
   'scene:beach': 61, 'scene:winter': 62, 'scene:space': 63, 'scene:forest': 64, 'scene:city': 65, 'scene:reef': 66,
   'scene:rainbow': 67, 'scene:galaxy': 68, 'scene:candy': 69, 'scene:northpole': 70,
+  'scene:park': 71, 'scene:jungle': 72, 'scene:savannah': 73,
   // shared props across the new scenes
   tree0: 100, tree1: 101, tree2: 102, tree3: 103, tree4: 104, pine0: 105, pine1: 106,
   // winter
@@ -42,6 +43,30 @@ export const JOINS = {
   np_tree: 250, np_sleigh: 251, np_santa: 252, np_present0: 253, np_present1: 254, np_present2: 255, np_present3: 256, np_present4: 257, np_present5: 258,
   np_elf0: 259, np_elf1: 260, np_elf2: 261, np_rednose: 262, np_deer: 263, np_workshop: 264, np_clock: 265, np_pole: 266, np_train: 267,
   np_penguin0: 268, np_penguin1: 269, np_stable: 270, np_cottage0: 271, np_cottage1: 272, np_lamp: 273, np_snow: 274,
+  // theme park
+  pk_coaster: 280, pk_carousel: 281, pk_tower: 282, pk_ship: 283, pk_swings: 284, pk_wheel: 285, pk_teacups: 286, pk_popcorn: 287, pk_icecream: 288,
+  pk_balloons: 289, pk_striker: 290, pk_arch: 291, pk_hotair: 292, pk_crowd: 293, pk_ground: 294,
+  // jungle
+  jg_monkey0: 300, jg_monkey1: 301, jg_monkey2: 302, jg_monkey3: 303, jg_monkey4: 304, jg_gorilla: 305, jg_elephant: 306, jg_tiger: 307, jg_sloth: 308,
+  jg_snake: 309, jg_croc: 310, jg_frog: 311, jg_toucan: 312, jg_macaw0: 313, jg_macaw1: 314, jg_butterfly: 315, jg_falls: 316, jg_temple: 317,
+  jg_flowers: 318, jg_tree0: 319, jg_tree1: 320, jg_bananas: 321, jg_bush: 322, jg_mushroom: 323, jg_bridge: 324, jg_river: 325, jg_ground: 326,
+  // savannah
+  sv_zebra0: 330, sv_zebra1: 331, sv_zebra2: 332, sv_zebra3: 333, sv_wildebeest: 334, sv_foal: 335, sv_lion: 336, sv_lioness: 337, sv_cub: 338,
+  sv_elephant0: 339, sv_elephant1: 340, sv_calf: 341, sv_giraffe0: 342, sv_giraffe1: 343, sv_rhino: 344, sv_hippo0: 345, sv_hippo1: 346, sv_meerkats: 347,
+  sv_cheetah: 348, sv_ostrich: 349, sv_flamingos: 350, sv_eagle: 351, sv_warthogs: 352, sv_baobab: 353, sv_acacia: 354, sv_termite: 355, sv_fire: 356,
+  sv_water: 357, sv_ground: 358,
+  // winter, more
+  wn_skater: 360, wn_sledge: 361, wn_lift: 362, wn_fox: 363, wn_rabbit: 364, wn_owl: 365, wn_deer: 366, wn_falls: 367, wn_bridge: 368,
+  wn_lantern: 369, wn_logs: 370, wn_fire: 371, wn_peak: 372, wn_aurora: 373,
+  // space, more
+  sp_greenhouse: 380, sp_observatory: 381, sp_lab: 382, sp_lander: 383, sp_drill: 384, sp_tanks: 385, sp_golf: 386, sp_jetpack: 387, sp_marshal: 388,
+  sp_light: 389, sp_satellite: 390, sp_meteor: 391,
+  // forest, more
+  fr_oak: 400, fr_treehouse: 401, fr_swing: 402, fr_owl: 403, fr_tent: 404, fr_fox: 405, fr_squirrel: 406, fr_hedgehog: 407, fr_rabbit: 408,
+  fr_badger: 409, fr_ducks: 410, fr_stream: 411, fr_lantern: 412, fr_leaves: 413, fr_birds: 414,
+  // city, more
+  ct_train: 420, ct_heli: 421, ct_blimp: 422, ct_crane: 423, ct_clock: 424, ct_ferry: 425, ct_sail: 426, ct_bridge: 427, ct_billboard: 428,
+  ct_people: 429, ct_pigeons: 430, ct_water: 431,
 };
 export const VOLUME_JOIN = 1; // analog, 0-100, sent when the slider is let go
 

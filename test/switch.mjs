@@ -25,6 +25,8 @@ await swipeUp(page); await wait(600);
 await page.screenshot({ path: join(outDir, 'menu.png') });
 
 const keys = await page.evaluate(() => Object.keys(window.__scene.SCENES));
+// The audio engine keeps every sound by name, so two scenes must never share one.
+const soundOwner = new Map([...readFileSync('src/audio.js', 'utf8').matchAll(/^  (\w+): \[/gm)].map((m) => [m[1], 'audio.js']));
 const current = () => page.evaluate(() => window.__scene.active.key);
 for (const k of keys) {
   if (!(await page.$(`[data-scene="${k}"]`))) { bad++; console.log('MISSING picker button:', k); continue; }
@@ -37,6 +39,10 @@ for (const k of keys) {
   if (now !== k) { bad++; console.log(`FAIL switch to ${k} (got ${now})`); continue; }
   const missing = ['scene:' + k, ...await page.evaluate(() => window.__scene.active.joins)].filter((j) => !mapped.has(j));
   if (missing.length) { bad++; console.log(`FAIL ${k}: not in joins.js: ${missing.join(' ')}`); }
+  for (const n of await page.evaluate(() => Object.keys(window.__scene.active.sounds || {}))) {
+    if (soundOwner.has(n)) { bad++; console.log(`FAIL ${k}: sound ${n} is already used by ${soundOwner.get(n)}`); }
+    soundOwner.set(n, k);
+  }
   const fps = await page.evaluate(() => window.__scene.getFps());
   // close menu for a clean shot
   await page.touchscreen.tap(640, 300); await wait(900);

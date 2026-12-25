@@ -1,17 +1,20 @@
 # 3D Scenes
 
-Ten low-poly 3D scenes you can spin around on a Crestron TSW-1060 / TSW-1070 / TS-1070 touchpanel, which also works as a clock and calendar. Built with three.js, using only CrComLib and WebXPanel from Crestron's CH5 tools, not the CH5 template. Switch scenes from the bottom menu.
+Thirteen low-poly 3D scenes you can spin around on a Crestron TSW-1060 / TSW-1070 / TS-1070 touchpanel, which also works as a clock and calendar. Built with three.js, using only CrComLib and WebXPanel from Crestron's CH5 tools, not the CH5 template. Switch scenes from the bottom menu.
 
 - **Beach** — island, palms, boat, ball, sandcastle, rocks, clouds (turtle, crab, octopus, geyser, firework, dolphin, magic carpet…).
-- **Winter** — snowy hills, log cabin, snowman, firs, a frozen lake, falling snow, a night aurora.
-- **Space** — a lunar colony with a rocket launch, rover, habitat, astronaut, aliens and Earth in the sky.
-- **Forest** — autumn woodland, a campfire, pond, deer, mushrooms, falling leaves and night fireflies.
-- **City** — a neon night city with a ferris wheel, fountain, cars, lit windows and signs.
+- **Winter** — an alpine valley with a chalet, skating rink, frozen waterfall, gondolas and a night aurora.
+- **Space** — a moon base with a greenhouse, crew, rover, Earth in the sky and a rocket that flies round it and lands.
+- **Forest** — an autumn clearing with a treehouse, campfire, stream, pond and woodland animals.
+- **City** — a harbour city with an elevated train, traffic, a park, theatre, blimp and a night of windows and neon.
 - **Reef** — an underwater reef with a treasure chest, octopus, clam, fish schools, a turtle and bioluminescence.
 - **Rainbow** — a rainbow road in space with six karts racing, boost pads, a start arch and fireworks.
 - **Galaxy** — a spiral galaxy, a small solar system, a black hole that swallows planets, a comet and a UFO.
 - **Candy** — swirl lollipops that play a scale, candy canes, a gingerbread house, a chocolate pond and a candy train.
 - **North Pole** — Santa's village with a lit tree, elves, presents and a sleigh that flies. It says Merry Christmas from 24 to 26 December.
+- **Theme Park** — a roller coaster with a loop, a carousel, drop tower, pirate ship, teacups and fireworks.
+- **Jungle** — monkeys, a gorilla, elephant, tiger, sloth and more around a waterfall and temple ruin.
+- **Savannah** — zebras, lions, elephants, giraffes and more at a waterhole, with a stampede.
 
 Nearly everything reacts to a tap. The light follows the time of day, using sunrise and sunset for Sydney (`LAT` and `LON` in `src/daytime.js`). A banner plane flies over the clock and icons every 8 to 10 minutes, and they shift by a few pixels, to avoid screen burn.
 
