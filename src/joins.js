@@ -11,7 +11,7 @@ export const JOINS = {
   // scene switches
   'scene:beach': 61, 'scene:winter': 62, 'scene:space': 63, 'scene:forest': 64, 'scene:city': 65, 'scene:reef': 66,
   'scene:rainbow': 67, 'scene:galaxy': 68, 'scene:candy': 69, 'scene:northpole': 70,
-  'scene:park': 71, 'scene:jungle': 72, 'scene:savannah': 73, 'scene:dino': 74, 'scene:toys': 75, 'scene:construction': 76, 'scene:pirate': 77, 'scene:farm': 78, 'scene:haunted': 79, 'scene:castle': 80, 'scene:bugs': 81, 'scene:airport': 82, 'scene:trucks': 83,
+  'scene:park': 71, 'scene:jungle': 72, 'scene:savannah': 73, 'scene:dino': 74, 'scene:toys': 75, 'scene:construction': 76, 'scene:pirate': 77, 'scene:farm': 78, 'scene:haunted': 79, 'scene:castle': 80, 'scene:bugs': 81, 'scene:airport': 82, 'scene:trucks': 83, 'scene:lab': 84,
   // shared props across the new scenes
   tree0: 100, tree1: 101, tree2: 102, tree3: 103, tree4: 104, pine0: 105, pine1: 106,
   // winter
@@ -108,6 +108,10 @@ export const JOINS = {
   mt_teapot: 710, mt_sofa: 711, mt_cactus: 712, mt_walrus: 713, mt_bathtub: 714, mt_ring: 715, mt_cars: 716, mt_jelly: 717, mt_mud: 718, mt_judges: 719,
   mt_screen: 720, mt_box: 721, mt_clowns: 722, mt_mascot: 723, mt_mole: 724, mt_hotdog: 725, mt_dog: 726, mt_tow: 727, mt_pit: 728, mt_tubes: 729,
   mt_crowd: 730, mt_tyres: 731, mt_lights: 732, mt_hay: 733, mt_dirt: 734, mt_sky: 735,
+  // lab
+  sl_red: 740, sl_orange: 741, sl_yellow: 742, sl_green: 743, sl_blue: 744, sl_purple: 745, sl_vessel: 746, sl_chart: 747, sl_prof: 748, sl_robot: 749,
+  sl_plant: 750, sl_chute: 751, sl_nobody: 752, sl_tank: 753, sl_tortoise: 754, sl_gherkins: 755, sl_muddler: 756, sl_tickler: 757, sl_scope: 758,
+  sl_tubes: 759, sl_button: 760, sl_portrait: 761, sl_cuckoo: 762, sl_rug: 763, sl_window: 764, sl_floor: 765,
 };
 export const VOLUME_JOIN = 1; // analog, 0-100, sent when the slider is let go
 

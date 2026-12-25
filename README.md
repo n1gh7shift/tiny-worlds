@@ -4,7 +4,7 @@
 
 [![Nine of the scenes](docs/scenes.jpg)](https://n1gh7shift.github.io/tiny-worlds/)
 
-Twenty-three low-poly 3D scenes you can spin around on a Crestron TSW-1060 / TSW-1070 / TS-1070 touchpanel, which also works as a clock and calendar. Built with three.js, using only CrComLib and WebXPanel from Crestron's CH5 tools, not the CH5 template. Switch scenes from the bottom menu; the old scene freezes and blurs behind a spinner while the next one is built.
+Twenty-four low-poly 3D scenes you can spin around on a Crestron TSW-1060 / TSW-1070 / TS-1070 touchpanel, which also works as a clock and calendar. Built with three.js, using only CrComLib and WebXPanel from Crestron's CH5 tools, not the CH5 template. Switch scenes from the bottom menu; the old scene freezes and blurs behind a spinner while the next one is built.
 
 - **Beach** — island, palms, boat, ball, sandcastle, rocks, clouds (turtle, crab, octopus, geyser, firework, dolphin, magic carpet…).
 - **Winter** — an alpine valley with a chalet, skating rink, frozen waterfall, gondolas and a night aurora.
@@ -29,6 +29,7 @@ Twenty-three low-poly 3D scenes you can spin around on a Crestron TSW-1060 / TSW
 - **Bug Garden** — a flowerbed at beetle height, with ants carrying a picnic, a caterpillar in rain boots, a cricket band, a downpour and a race.
 - **Airport** — a small, hopeless airport with four daft airlines, runway sheep, a secret hangar, a storm and an air show.
 - **Monster Trucks** — a packed stadium where a teapot, a sofa, a cactus, a walrus and a bathtub on huge wheels jump through a ring of sparkles.
+- **Science Lab** — mix any two of six potions for 15 different daft results, from a giant duck to an upside-down room. A chart on the wall shows which are still to find.
 
 Nearly everything reacts to a tap. The light follows the time of day, using sunrise and sunset for Sydney (`LAT` and `LON` in `src/daytime.js`). A banner plane flies over the clock and icons every 8 to 10 minutes, and they shift by a few pixels, to avoid screen burn.
 

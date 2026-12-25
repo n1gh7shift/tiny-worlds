@@ -23,6 +23,7 @@ import { create as castle } from './castle.js';
 import { create as bugs } from './bugs.js';
 import { create as airport } from './airport.js';
 import { create as trucks } from './trucks.js';
+import { create as lab } from './lab.js';
 
 export const SCENES = {
   beach: { create: beach, title: 'Beach' },
@@ -48,5 +49,6 @@ export const SCENES = {
   bugs: { create: bugs, title: 'Bug Garden' },
   airport: { create: airport, title: 'Airport' },
   trucks: { create: trucks, title: 'Monster Trucks' },
+  lab: { create: lab, title: 'Science Lab' },
 };
 export const DEFAULT_SCENE = 'beach';

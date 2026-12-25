@@ -13,7 +13,7 @@ namespace TinyWorlds
 {
     public class ControlSystem : CrestronControlSystem
     {
-        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-83) say which
+        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-84) say which
         // scene is active, so the generic prop joins (100+) that several scenes share read in context.
         static readonly Dictionary<uint, string> Actions = new Dictionary<uint, string>
         {
@@ -30,7 +30,7 @@ namespace TinyWorlds
             // scene switches
             { 61, "Scene: Beach" }, { 62, "Scene: Winter" }, { 63, "Scene: Space" }, { 64, "Scene: Forest" }, { 65, "Scene: City" }, { 66, "Scene: Reef" },
             { 67, "Scene: Rainbow" }, { 68, "Scene: Galaxy" }, { 69, "Scene: Candy" }, { 70, "Scene: North Pole" },
-            { 71, "Scene: Theme Park" }, { 72, "Scene: Jungle" }, { 73, "Scene: Savannah" }, { 74, "Scene: Dinosaurs" }, { 75, "Scene: Toy Room" }, { 76, "Scene: Construction" }, { 77, "Scene: Pirates" }, { 78, "Scene: Farm" }, { 79, "Scene: Haunted Hill" }, { 80, "Scene: Castle" }, { 81, "Scene: Bug Garden" }, { 82, "Scene: Airport" }, { 83, "Scene: Monster Trucks" },
+            { 71, "Scene: Theme Park" }, { 72, "Scene: Jungle" }, { 73, "Scene: Savannah" }, { 74, "Scene: Dinosaurs" }, { 75, "Scene: Toy Room" }, { 76, "Scene: Construction" }, { 77, "Scene: Pirates" }, { 78, "Scene: Farm" }, { 79, "Scene: Haunted Hill" }, { 80, "Scene: Castle" }, { 81, "Scene: Bug Garden" }, { 82, "Scene: Airport" }, { 83, "Scene: Monster Trucks" }, { 84, "Scene: Science Lab" },
             // shared props across the new scenes
             { 100, "Tree 1" }, { 101, "Tree 2" }, { 102, "Tree 3" }, { 103, "Tree 4" }, { 104, "Tree 5" }, { 105, "Pine 1" }, { 106, "Pine 2" },
             // winter
@@ -158,6 +158,12 @@ namespace TinyWorlds
             { 722, "Clown car" }, { 723, "Splodge the mascot" }, { 724, "Stadium mole" }, { 725, "Hot-dog stall" }, { 726, "Sausage dog" }, { 727, "Breakdown lorry" },
             { 728, "Pit crew" }, { 729, "Wind dancers" }, { 730, "Stadium crowd" }, { 731, "Tyre stacks" }, { 732, "Stadium floodlights" }, { 733, "Hay bales" },
             { 734, "Arena dirt" }, { 735, "Stadium sky" },
+            // lab
+            { 740, "Red potion" }, { 741, "Orange potion" }, { 742, "Yellow potion" }, { 743, "Green potion" }, { 744, "Blue potion" }, { 745, "Purple potion" },
+            { 746, "Mixing vessel" }, { 747, "Discovery chart" }, { 748, "Professor" }, { 749, "Robot Crumbs" }, { 750, "Hungry plant" }, { 751, "Furniture chute" },
+            { 752, "Invisible sweeper" }, { 753, "Tank creature" }, { 754, "Tortoise" }, { 755, "Gherkin choir" }, { 756, "Muddler machine" }, { 757, "Tickler coil" },
+            { 758, "Telescope" }, { 759, "Glugaphone" }, { 760, "Big red button" }, { 761, "Portrait" }, { 762, "Cuckoo clock" }, { 763, "Rug neighbour" },
+            { 764, "Lab window" }, { 765, "Lab floor" },
         };
         const uint VolumeJoin = 1;
         const string LogPath = "/user/TinyWorlds.log";
