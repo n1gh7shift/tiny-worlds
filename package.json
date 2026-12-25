@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node build.mjs --no-archive && start dist\\index.html",
     "test": "node test/shots.mjs",
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "publish-web": "node publish_web.mjs"
   },
   "keywords": [],
   "author": "",

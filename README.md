@@ -34,6 +34,8 @@ Nearly everything reacts to a tap. The light follows the time of day, using sunr
 
 ## Try it in a browser
 
+Play it at **https://n1gh7shift.github.io/tiny-worlds/**, or run it from the code:
+
 ```
 npm start
 ```
@@ -52,7 +54,7 @@ python deploy.py <panel-ip>
 
 `deploy.py` replaces the project on the panel. It asks for the password, or reads it from `PANEL_PW`.
 
-Build options: `--plane-test` flies the plane every 30 to 45 seconds, `--plane-check` flies it every 15 seconds and shows the frame rate, and `--no-archive` skips the `.ch5z`.
+Build options: `--plane-test` flies the plane every 30 to 45 seconds, `--plane-check` flies it every 15 seconds and shows the frame rate, `--no-archive` skips the `.ch5z`, and `--web` builds the public web copy in `out/web`, which leaves out Crestron's libraries. `npm run publish-web` builds that copy and puts it on the website.
 
 ## Button logging (optional)
 
