@@ -9,7 +9,7 @@ const browser = await puppeteer.launch({ executablePath: 'C:\\Program Files\\Goo
 const page = await browser.newPage();
 page.on('pageerror', (e) => console.log('pageerror', e.message));
 await prepare(page);
-await page.goto(pathToFileURL(resolve('dist/index.html')).href);
+await page.goto(pathToFileURL(resolve('dist/index.html')).href); await page.waitForFunction(() => window.__scene && !window.__scene.loading);
 await wait(1500);
 await page.click('#btnSpin');
 await page.evaluate((old) => {

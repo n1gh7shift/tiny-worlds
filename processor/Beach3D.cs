@@ -13,7 +13,7 @@ namespace Beach3D
 {
     public class ControlSystem : CrestronControlSystem
     {
-        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-73) say which
+        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-76) say which
         // scene is active, so the generic prop joins (100+) that several scenes share read in context.
         static readonly Dictionary<uint, string> Actions = new Dictionary<uint, string>
         {
@@ -30,7 +30,7 @@ namespace Beach3D
             // scene switches
             { 61, "Scene: Beach" }, { 62, "Scene: Winter" }, { 63, "Scene: Space" }, { 64, "Scene: Forest" }, { 65, "Scene: City" }, { 66, "Scene: Reef" },
             { 67, "Scene: Rainbow" }, { 68, "Scene: Galaxy" }, { 69, "Scene: Candy" }, { 70, "Scene: North Pole" },
-            { 71, "Scene: Theme Park" }, { 72, "Scene: Jungle" }, { 73, "Scene: Savannah" },
+            { 71, "Scene: Theme Park" }, { 72, "Scene: Jungle" }, { 73, "Scene: Savannah" }, { 74, "Scene: Dinosaurs" }, { 75, "Scene: Toy Room" }, { 76, "Scene: Construction" },
             // shared props across the new scenes
             { 100, "Tree 1" }, { 101, "Tree 2" }, { 102, "Tree 3" }, { 103, "Tree 4" }, { 104, "Tree 5" }, { 105, "Pine 1" }, { 106, "Pine 2" },
             // winter
@@ -50,10 +50,11 @@ namespace Beach3D
             { 156, "Treasure chest" }, { 157, "Octopus" }, { 158, "Clam (pearl)" }, { 159, "Anemone 1" }, { 160, "Anemone 2" }, { 161, "Anemone 3" },
             { 162, "Sea turtle" }, { 163, "Starfish" }, { 164, "Eel" }, { 165, "Amphora" }, { 166, "Fish school" }, { 167, "Open water (bubbles)" },
             // rainbow
-            { 170, "Kart 1" }, { 171, "Kart 2" }, { 172, "Kart 3" }, { 173, "Kart 4" }, { 174, "Kart 5" }, { 175, "Kart 6" },
+            { 170, "Kart: Marmalade" }, { 171, "Kart: Boltwick" }, { 172, "Kart: Lilypad Lou" }, { 173, "Kart: Commander Pip" }, { 174, "Kart: Sir Flipsworth" }, { 175, "Kart: Clover" },
             { 176, "Start arch" }, { 177, "Boost pad 1" }, { 178, "Boost pad 2" }, { 179, "Boost pad 3" }, { 180, "Rainbow planet 1" }, { 181, "Rainbow planet 2" },
             { 182, "Rainbow planet 3" }, { 183, "Rainbow star 1" }, { 184, "Rainbow star 2" }, { 185, "Rainbow star 3" }, { 186, "Rainbow star 4" }, { 187, "Rainbow star 5" },
             { 188, "Rainbow star 6" }, { 189, "Rainbow comet" }, { 190, "Grandstand" }, { 191, "Fireworks" }, { 192, "Track" },
+            { 193, "Kart: Captain Crumb" }, { 194, "Kart: Professor Fizzwing" }, { 195, "Kart: Mossbert" }, { 196, "Kart: Zuzu" }, { 197, "Power-up prism" }, { 198, "Carnival islands" }, { 199, "Light loop" },
             // galaxy
             { 200, "Lava world" }, { 201, "Ocean world" }, { 202, "Desert world (moon)" }, { 203, "Gas giant" }, { 204, "Ringed giant" }, { 205, "Ice world" },
             { 206, "Star" }, { 207, "Black hole" }, { 208, "Comet" }, { 209, "UFO" }, { 210, "Pulsar" }, { 211, "Galaxy core" },
@@ -100,6 +101,22 @@ namespace Beach3D
             // city, more
             { 420, "Elevated train" }, { 421, "Helicopter" }, { 422, "Blimp" }, { 423, "Crane" }, { 424, "Clock tower" }, { 425, "Ferry / tug" },
             { 426, "Sailboat" }, { 427, "Suspension bridge" }, { 428, "Billboard" }, { 429, "Pedestrian" }, { 430, "Pigeons" }, { 431, "Harbour" },
+            // dino
+            { 440, "Big long-neck" }, { 441, "Second long-neck" }, { 442, "Long-neck calf" }, { 443, "T. rex" }, { 444, "Green three-horn" }, { 445, "Brown three-horn" },
+            { 446, "Plate-back" }, { 447, "Crested mother" }, { 448, "Dinosaur nest" }, { 449, "Dinosaur babies" }, { 450, "Runner pack" }, { 451, "Flying reptile" },
+            { 452, "Volcano" }, { 453, "Dinosaur geyser" }, { 454, "Tar pit" }, { 455, "Dinosaur waterfall" }, { 456, "Islet" }, { 457, "Dinosaur tree" },
+            { 458, "Fern" }, { 459, "Singing mushroom" }, { 460, "Dragonfly" }, { 461, "Dinosaur lake" }, { 462, "Dinosaur ground" }, { 463, "Dinosaur sky" },
+            // toys
+            { 470, "Wooden train" }, { 471, "Alphabet blocks" }, { 472, "Tin robots" }, { 473, "Spinning top" }, { 474, "Jack-in-the-box" }, { 475, "Marble run" },
+            { 476, "Toy car race" }, { 477, "Paper plane" }, { 478, "Bouncing balls" }, { 479, "Xylophone C" }, { 480, "Xylophone D" }, { 481, "Xylophone E" },
+            { 482, "Xylophone F" }, { 483, "Xylophone G" }, { 484, "Xylophone A" }, { 485, "Xylophone B" }, { 486, "Xylophone high C" }, { 487, "Crayons" },
+            { 488, "Dolls' house" }, { 489, "Tea party" }, { 490, "Cat" }, { 491, "Desk lamp" }, { 492, "Snail night light" }, { 493, "Star projector" },
+            { 494, "Toy chest" }, { 495, "Bookcase" }, { 496, "Under the bed" }, { 497, "Night parade" }, { 498, "Rug" },
+            // construction
+            { 500, "Building" }, { 501, "Excavator" }, { 502, "Dump truck" }, { 503, "Bulldozer" }, { 504, "Mole mound" }, { 505, "Cement mixer" },
+            { 506, "Road roller" }, { 507, "Forklift" }, { 508, "Tower crane" }, { 509, "Piano" }, { 510, "Wrecking ball" }, { 511, "Brick wall" },
+            { 512, "Site hut" }, { 513, "Portable toilet" }, { 514, "Tea table" }, { 515, "Worker" }, { 516, "Site dog" }, { 517, "Traffic cones" },
+            { 518, "Barriers" }, { 519, "Pipes" }, { 520, "Site sign" }, { 521, "Floodlights" }, { 522, "Puddle" }, { 523, "Mud" },
         };
         const uint VolumeJoin = 1;
         const string LogPath = "/user/Beach3D.log";

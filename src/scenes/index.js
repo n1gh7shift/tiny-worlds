@@ -13,6 +13,9 @@ import { create as northpole } from './northpole.js';
 import { create as park } from './park.js';
 import { create as jungle } from './jungle.js';
 import { create as savannah } from './savannah.js';
+import { create as dino } from './dino.js';
+import { create as toys } from './toys.js';
+import { create as construction } from './construction.js';
 
 export const SCENES = {
   beach: { create: beach, title: 'Beach' },
@@ -28,5 +31,8 @@ export const SCENES = {
   park: { create: park, title: 'Theme Park' },
   jungle: { create: jungle, title: 'Jungle' },
   savannah: { create: savannah, title: 'Savannah' },
+  dino: { create: dino, title: 'Dinosaurs' },
+  toys: { create: toys, title: 'Toy Room' },
+  construction: { create: construction, title: 'Construction' },
 };
 export const DEFAULT_SCENE = 'beach';

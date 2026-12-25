@@ -23,6 +23,14 @@ function showError(msg) {
 }
 window.addEventListener('error', (e) => showError('Error: ' + e.message));
 
+const pause = (ms) => new Promise((done) => setTimeout(done, ms));
+// Wait for n frames, but never longer than limit ms: a hidden page gets no frames at all.
+const nextFrames = (n, limit) => new Promise((done) => {
+  const timer = setTimeout(done, limit);
+  const step = () => { if (n-- > 0) requestAnimationFrame(step); else { clearTimeout(timer); done(); } };
+  step();
+});
+
 // ---------------------------------------------------------------- lighting presets
 // A preset is plain data on the scene. Any string value is a colour that cross-fades; any
 // number cross-fades too; el/az/discEl place the sun. Scenes read their own extra keys
@@ -213,6 +221,10 @@ function init() {
     },
   };
   const sceneButtons = document.querySelectorAll('[data-scene]');
+  const clock = new THREE.Clock();
+  let frames = 0, fpsTime = 0, fps = 0, tick = 0, measured = 0;
+  // Forget the time a load took: no jump in the scene's clock, and no false "slow panel" reading.
+  function resetClock() { clock.oldTime = performance.now(); frames = fpsTime = measured = 0; }
   function loadScene(key) {
     const def = SCENES[key] || SCENES[DEFAULT_SCENE];
     if (active) {
@@ -245,27 +257,84 @@ function init() {
     timeButtons.forEach((b) => b.classList.toggle('on', b.dataset.time === currentTime));
     sceneButtons.forEach((b) => b.classList.toggle('on', b.dataset.scene === key));
     renderer.compile(scene, camera);
+    renderer.shadowMap.needsUpdate = true;
     lastTouch = -1e9;
+    tween = null;
+    resetClock();
     try { localStorage.setItem('scene-3d', key); } catch (e) { /* storage off */ }
   }
+  function loadOr(key, fallback) {
+    try { loadScene(key); } catch (e) {
+      showError(`${key} could not load: ${e && e.message ? e.message : e}`);
+      loadScene(fallback);
+    }
+  }
+
+  // ---------------------------------------------------------- loading screen
+  // loading: the screen is up (from the page load on) and touches are ignored. frozen: nothing moves or renders.
+  let loading = true, frozen = false;
+  // A blurred still of the scene. WebGL only lets us copy a frame in the task that drew it, and the
+  // panel is too slow for a CSS blur, so: shrink it in steps, then grow it back, smoothing each time.
+  function snapshot() {
+    const shot = $('loadShot'), h = Math.max(Math.round(20 * canvas.height / canvas.width), 1);
+    const copy = (from, to, k) => { to.width = 20 * k; to.height = h * k; to.getContext('2d').drawImage(from, 0, 0, to.width, to.height); return to; };
+    let pic = canvas;
+    renderer.render(scene, camera);
+    for (const k of [8, 4, 2, 4]) pic = copy(pic, document.createElement('canvas'), k);
+    copy(pic, shot, 8);
+    const g = shot.getContext('2d');
+    g.fillStyle = 'rgba(6,18,30,.42)'; // so the spinner reads over snow
+    g.fillRect(0, 0, shot.width, shot.height);
+  }
+  async function endLoading(since) {
+    frozen = false;
+    resetClock();
+    await nextFrames(3, 1500); // the first frames stutter while shaders and textures go up
+    await pause(500 - (performance.now() - since));
+    $('load').classList.add('fade');
+    await pause(320);
+    document.body.classList.remove('loading');
+    $('load').classList.remove('fade');
+    loading = false;
+    resetClock();
+  }
+  // What the scene buttons use: freeze, blur, spin, build, reveal. Resolves true if the scene changed.
+  async function switchTo(key) {
+    if (loading || key === active.key) return false;
+    const from = active.key, since = performance.now(), button = [...sceneButtons].find((b) => b.dataset.scene === key);
+    loading = frozen = true;
+    press = swipe = null;
+    openMenu(false);
+    try {
+      $('loadName').textContent = button ? button.textContent : key;
+      document.body.classList.add('loading');
+      snapshot();
+      await nextFrames(2, 400); // the build blocks the page: have the spinner on screen first
+      loadOr(key, from);
+    } catch (e) { showError('Error: ' + (e && e.message ? e.message : e)); }
+    await endLoading(since);
+    return active.key === key;
+  }
   sceneButtons.forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.scene === active.key) return;
+    if (loading || b.dataset.scene === active.key) return;
     sendPress('scene:' + b.dataset.scene);
-    loadScene(b.dataset.scene);
+    switchTo(b.dataset.scene);
   }));
+  // Lifting a finger still gets through, or a camera drag from before the load would never end.
+  for (const type of ['pointerdown', 'pointermove', 'click']) window.addEventListener(type, (e) => { if (loading) e.stopImmediatePropagation(); }, true);
 
   // pick the first scene: URL ?scene=, else last used, else default
   let startScene = params.get('scene');
   if (!startScene || !SCENES[startScene]) { try { startScene = localStorage.getItem('scene-3d'); } catch (e) { /* */ } }
   if (!startScene || !SCENES[startScene]) startScene = DEFAULT_SCENE;
-  loadScene(startScene);
+  loadOr(startScene, DEFAULT_SCENE);
 
   // ---------------------------------------------------------- pointer routing to the active scene
   // Capture phase, so a scene that grabs its hero object can stop a camera drag starting.
   window.addEventListener('pointerdown', (e) => { if (active.pointerDown && active.pointerDown(e)) e.stopPropagation(); }, true);
   window.addEventListener('pointermove', (e) => { if (active.pointerMove) active.pointerMove(e); }, true);
-  window.addEventListener('pointerup', (e) => { if (active.pointerUp) active.pointerUp(e); }, true);
-  window.addEventListener('pointercancel', (e) => { if (active.pointerCancel) active.pointerCancel(e); }, true);
+  window.addEventListener('pointerup', (e) => { if (!loading && active.pointerUp) active.pointerUp(e); }, true);
+  window.addEventListener('pointercancel', (e) => { if (!loading && active.pointerCancel) active.pointerCancel(e); }, true);
 
   // A clean tap on the canvas (short, no drag) goes to the scene's tap().
   let press = null;
@@ -390,15 +459,14 @@ function init() {
 
   // ---------------------------------------------------------- loop
   const stats = $('stats');
-  const clock = new THREE.Clock();
-  let frames = 0, fpsTime = 0, fps = 0, tick = 0, measured = 0;
-  window.__scene = { get active() { return active; }, loadScene, SCENES, controls, audio, plane, getFps: () => fps, camera, info: renderer.info, setTime, glVersion, gpu, home: () => HOME_POS };
+  window.__scene = { get active() { return active; }, get loading() { return loading; }, loadScene, switchTo, SCENES, controls, audio, plane, getFps: () => fps, camera, info: renderer.info, setTime, glVersion, gpu, home: () => HOME_POS };
 
   // Hook for the beach tests: the host's parts plus whatever the active scene exposes as `debug`.
   Object.defineProperty(window, '__beach', { get: () => ({ ...active.debug, plane, audio, controls, camera, home: HOME_POS, info: renderer.info, setTime, getFps: () => fps, glVersion, gpu, THREE_Vector3: THREE.Vector3 }) });
 
   function frame() {
     requestAnimationFrame(frame);
+    if (frozen) return;
     const rawDt = clock.getDelta();
     const dt = Math.min(rawDt, 0.1);
     const t = clock.elapsedTime;
@@ -424,6 +492,7 @@ function init() {
     if (tick++ % (busy ? 2 : 4) === 0) renderer.shadowMap.needsUpdate = true;
     renderer.render(scene, camera);
 
+    if (loading) return; // not a fair time to measure
     frames++;
     fpsTime += rawDt;
     if (fpsTime >= 1) {
@@ -434,11 +503,11 @@ function init() {
       stats.textContent = `${fps} fps · ${canvas.width}×${canvas.height} · ${glVersion} · ${active.key} · ${audio.state()}${link ? ' · ' + link : ''} · ${gpu}`;
     }
   }
+  endLoading(0);
   frame();
 }
 
-try {
-  init();
-} catch (e) {
+nextFrames(2, 400).then(init).catch((e) => { // let the spinner show first
+  document.body.classList.remove('loading');
   showError('3D could not start: ' + (e && e.message ? e.message : e));
-}
+});

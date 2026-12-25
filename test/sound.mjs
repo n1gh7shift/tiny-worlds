@@ -16,7 +16,7 @@ page.on('console', (m) => { if (m.type() === 'error') check(false, m.text()); })
 await prepare(page);
 // Levels below were set for 70%; the page itself starts at 10%
 await page.evaluateOnNewDocument(() => { if (!localStorage.getItem('beach-volume')) localStorage.setItem('beach-volume', '{"volume":70,"muted":false}'); });
-await page.goto(pathToFileURL(resolve('dist/index.html')).href);
+await page.goto(pathToFileURL(resolve('dist/index.html')).href); await page.waitForFunction(() => window.__scene && !window.__scene.loading);
 const t0 = Date.now();
 await page.waitForFunction(() => window.__beach.audio.isReady(), { timeout: 30000 });
 console.log('     all sounds made in', Date.now() - t0, 'ms');
@@ -94,7 +94,7 @@ check((await A(() => __beach.audio.ctx.state)) === 'suspended', 'Mute turns it o
 await tap('boat')(); await page.tap('#btnReset'); await wait(500);
 check((await A(() => __beach.audio.ctx.state)) === 'suspended', 'stays off while tapping');
 check(!(await open()), 'touching elsewhere closes the drawer');
-await page.reload(); await wait(2500);
+await page.reload(); await page.waitForFunction(() => window.__scene && !window.__scene.loading); await wait(2500);
 check(await A(() => document.getElementById('sound').classList.contains('muted')), 'mute is remembered after a restart');
 await page.tap('#btnSound'); await wait(400); await page.tap('#btnMute'); await wait(1500);
 check((await A(() => __beach.audio.ctx.state)) === 'running' && (await A(() => __beach.audio.master.gain.value)) > 0.8, 'Unmute brings it back at the old volume');

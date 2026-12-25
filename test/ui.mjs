@@ -19,7 +19,7 @@ const browser = await puppeteer.launch({ executablePath: 'C:\\Program Files\\Goo
 const page = await browser.newPage();
 page.on('pageerror', (e) => check(false, e.message));
 await prepare(page, '2026-12-22T19:04:00');
-await page.goto(pathToFileURL(resolve('dist/index.html')).href); await wait(1500);
+await page.goto(pathToFileURL(resolve('dist/index.html')).href); await wait(1500); await page.waitForFunction(() => window.__scene && !window.__scene.loading);
 const look = () => page.$eval('[data-time].on', (e) => e.dataset.time);
 const isOpen = () => page.$eval('#menu', (e) => e.classList.contains('open'));
 const shot = (n) => page.screenshot({ path: join(process.argv[2], `ui_${n}.png`) });

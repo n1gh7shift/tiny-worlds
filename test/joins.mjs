@@ -17,7 +17,7 @@ const browser = await puppeteer.launch({ executablePath: 'C:\\Program Files\\Goo
 const page = await browser.newPage();
 page.on('pageerror', (e) => check(false, e.message));
 await prepare(page);
-await page.goto(pathToFileURL(resolve('dist/index.html')).href);
+await page.goto(pathToFileURL(resolve('dist/index.html')).href); await page.waitForFunction(() => window.__scene && !window.__scene.loading);
 await wait(1500);
 await page.evaluate(() => { window.sent = []; const real = window.CrComLib; window.CrComLib = { ...real, publishEvent: (t, j, v) => { if (+j !== 10) window.sent.push([t, +j, v]); return real.publishEvent(t, j, v); } }; });
 const expect = async (label, want) => { await page.waitForFunction(() => window.sent.some((x) => x[2] === false), { timeout: 3000 }).catch(() => {}); await wait(60); const got = await page.evaluate(() => window.sent.splice(0)); check(JSON.stringify(got) === JSON.stringify(want), `${label} -> ${JSON.stringify(got)}`); };

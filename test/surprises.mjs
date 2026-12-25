@@ -19,7 +19,7 @@ const fail = (m) => { bad++; console.log('FAIL', m); };
 page.on('pageerror', (e) => fail('pageerror ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error' || /shader|NaN/i.test(m.text())) fail(m.text()); });
 await prepare(page);
-await page.goto(pathToFileURL(resolve('dist/index.html')).href);
+await page.goto(pathToFileURL(resolve('dist/index.html')).href); await page.waitForFunction(() => window.__scene && !window.__scene.loading);
 await wait(1500);
 await page.tap('#btnSpin'); await page.evaluate(() => document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }))); await wait(400); // menu away
 const pose = () => page.evaluate(() => Object.fromEntries(window.__beach.surprises.items.filter((i) => !/boat|cloud|sun|palm/.test(i.name)).map((i) => [i.name, [...i.obj.position.toArray(), ...i.obj.rotation.toArray().slice(0, 3), ...i.obj.scale.toArray(), +i.obj.visible].map((v) => +(+v).toFixed(3))])));

@@ -22,7 +22,7 @@ async function open(query = '') {
   page.on('pageerror', (e) => errors.push(`${query} pageerror: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error' || /shader|webgl/i.test(m.text())) errors.push(`${query} ${m.type()}: ${m.text()}`); });
   await prepare(page);
-  await page.goto(page_ + query);
+  await page.goto(page_ + query); await page.waitForFunction(() => window.__scene && !window.__scene.loading);
   await wait(3000);
   return page;
 }
@@ -79,7 +79,7 @@ const p2 = await browser.newPage();
 const log = [];
 p2.on('console', (m) => log.push(m.text()));
 p2.on('pageerror', (e) => log.push('pageerror ' + e.message));
-await p2.goto('http://127.0.0.1:' + srv.address().port + '/index.html?ipid=0x04');
+await p2.goto('http://127.0.0.1:' + srv.address().port + '/index.html?ipid=0x04'); await p2.waitForFunction(() => window.__scene && !window.__scene.loading);
 await wait(5000);
 console.log('xpanel  :', await stats(p2), '| error box:', await errBox(p2) || 'none', '| 404s:', missing.join(', ') || 'none');
 console.log(log.slice(0, 12).map((l) => '   ' + l.slice(0, 200)).join('\n'));

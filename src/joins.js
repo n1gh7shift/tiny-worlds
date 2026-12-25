@@ -11,7 +11,7 @@ export const JOINS = {
   // scene switches
   'scene:beach': 61, 'scene:winter': 62, 'scene:space': 63, 'scene:forest': 64, 'scene:city': 65, 'scene:reef': 66,
   'scene:rainbow': 67, 'scene:galaxy': 68, 'scene:candy': 69, 'scene:northpole': 70,
-  'scene:park': 71, 'scene:jungle': 72, 'scene:savannah': 73,
+  'scene:park': 71, 'scene:jungle': 72, 'scene:savannah': 73, 'scene:dino': 74, 'scene:toys': 75, 'scene:construction': 76,
   // shared props across the new scenes
   tree0: 100, tree1: 101, tree2: 102, tree3: 103, tree4: 104, pine0: 105, pine1: 106,
   // winter
@@ -30,7 +30,8 @@ export const JOINS = {
   // rainbow
   kart0: 170, kart1: 171, kart2: 172, kart3: 173, kart4: 174, kart5: 175, rr_arch: 176, rr_pad0: 177, rr_pad1: 178,
   rr_pad2: 179, rr_planet0: 180, rr_planet1: 181, rr_planet2: 182, rr_star0: 183, rr_star1: 184, rr_star2: 185, rr_star3: 186, rr_star4: 187,
-  rr_star5: 188, rr_comet: 189, rr_stand: 190, rr_fire: 191, rr_track: 192,
+  rr_star5: 188, rr_comet: 189, rr_stand: 190, rr_fire: 191, rr_track: 192, kart6: 193, kart7: 194, kart8: 195, kart9: 196,
+  rr_prism: 197, rr_critters: 198, rr_loop: 199,
   // galaxy
   gx_planet0: 200, gx_planet1: 201, gx_planet2: 202, gx_planet3: 203, gx_planet4: 204, gx_planet5: 205, gx_star: 206, gx_blackhole: 207, gx_comet: 208,
   gx_ufo: 209, gx_pulsar: 210, gx_core: 211, gx_nebula: 212, gx_belt: 213, gx_meteor: 214,
@@ -67,6 +68,18 @@ export const JOINS = {
   // city, more
   ct_train: 420, ct_heli: 421, ct_blimp: 422, ct_crane: 423, ct_clock: 424, ct_ferry: 425, ct_sail: 426, ct_bridge: 427, ct_billboard: 428,
   ct_people: 429, ct_pigeons: 430, ct_water: 431,
+  // dino
+  dn_longneck0: 440, dn_longneck1: 441, dn_longcalf: 442, dn_rex: 443, dn_horns0: 444, dn_horns1: 445, dn_plates: 446, dn_mother: 447, dn_nest: 448,
+  dn_babies: 449, dn_runners: 450, dn_flyer: 451, dn_volcano: 452, dn_geyser: 453, dn_tar: 454, dn_falls: 455, dn_island: 456, dn_tree: 457, dn_fern: 458,
+  dn_mushroom: 459, dn_dragonfly: 460, dn_lake: 461, dn_ground: 462, dn_sky: 463,
+  // toys
+  ty_train: 470, ty_blocks: 471, ty_robots: 472, ty_top: 473, ty_jack: 474, ty_marble: 475, ty_cars: 476, ty_plane: 477, ty_balls: 478, ty_bar0: 479,
+  ty_bar1: 480, ty_bar2: 481, ty_bar3: 482, ty_bar4: 483, ty_bar5: 484, ty_bar6: 485, ty_bar7: 486, ty_crayons: 487, ty_house: 488, ty_tea: 489,
+  ty_cat: 490, ty_lamp: 491, ty_nightlight: 492, ty_projector: 493, ty_chest: 494, ty_shelf: 495, ty_bed: 496, ty_parade: 497, ty_rug: 498,
+  // construction
+  cs_building: 500, cs_excavator: 501, cs_truck: 502, cs_dozer: 503, cs_mole: 504, cs_mixer: 505, cs_roller: 506, cs_forklift: 507, cs_crane: 508,
+  cs_piano: 509, cs_wrecker: 510, cs_wall: 511, cs_hut: 512, cs_loo: 513, cs_tea: 514, cs_worker: 515, cs_dog: 516, cs_cones: 517, cs_barrier: 518,
+  cs_pipes: 519, cs_sign: 520, cs_floodlight: 521, cs_puddle: 522, cs_ground: 523,
 };
 export const VOLUME_JOIN = 1; // analog, 0-100, sent when the slider is let go
 

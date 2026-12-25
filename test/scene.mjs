@@ -54,7 +54,7 @@ let bad = 0;
 page.on('pageerror', (e) => { bad++; console.log('PAGE ERROR:', e.message); });
 page.on('console', (m) => { if (m.type() === 'error') console.log('console.error:', m.text()); });
 await prepare(page, '2026-12-22T12:00:00');
-await page.goto(pathToFileURL(join(buildDir, 'index.html')).href);
+await page.goto(pathToFileURL(join(buildDir, 'index.html')).href); await page.waitForFunction(() => window.__scene && !window.__scene.loading);
 await wait(2000);
 
 const err = await page.$eval('#error', (e) => (getComputedStyle(e).display !== 'none' ? e.textContent : '')).catch(() => '');

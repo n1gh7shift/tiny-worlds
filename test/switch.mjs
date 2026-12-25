@@ -18,7 +18,8 @@ page.on('pageerror', (e) => { bad++; console.log('PAGE ERROR:', e.message); });
 page.on('console', (m) => { if (m.type() === 'error') console.log('console.error:', m.text()); });
 await prepare(page, '2026-12-22T12:00:00');
 await page.goto(pathToFileURL(resolve('dist/index.html')).href + (process.argv[3] ? '?' + process.argv[3] : ''));
-await wait(2000);
+const loaded = () => page.waitForFunction(() => window.__scene && !window.__scene.loading, { timeout: 20000 });
+await loaded(); await wait(1000);
 
 // Open the menu and shoot it so we can see the picker layout.
 await swipeUp(page); await wait(600);
@@ -33,7 +34,7 @@ for (const k of keys) {
   if (await current() !== k) {
     if (!(await page.evaluate(() => document.getElementById('menu').classList.contains('open')))) { await swipeUp(page); await wait(500); }
     await page.tap(`[data-scene="${k}"]`);
-    await wait(2500);
+    await wait(100); await loaded(); await wait(1500);
   }
   const now = await current();
   if (now !== k) { bad++; console.log(`FAIL switch to ${k} (got ${now})`); continue; }
@@ -51,7 +52,8 @@ for (const k of keys) {
 }
 
 // Switch back to beach and confirm it still runs (dispose/rebuild cycle survived).
-await swipeUp(page); await wait(500); await page.tap('[data-scene="beach"]'); await wait(1500);
+await swipeUp(page); await wait(500); await page.tap('[data-scene="beach"]'); await wait(100); await loaded(); await wait(500);
+if (await current() !== 'beach') { bad++; console.log('FAIL switch back to beach'); }
 console.log(bad ? `${bad} PROBLEM(S)` : `switch: all ${keys.length} scenes load and render`);
 await browser.close();
 process.exit(bad ? 1 : 0);

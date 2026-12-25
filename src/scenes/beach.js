@@ -91,6 +91,7 @@ export function create(ctx) {
     for (let i = 0; i < p.count; i++) p.setXYZ(i, grade(p.getX(i)), 0, grade(p.getZ(i)));
     const mat = new THREE.MeshLambertMaterial({ color: '#169fb5', flatShading: true, transparent: true });
     const uHeight = { value: makeHeightMap() };
+    mat.addEventListener('dispose', () => uHeight.value.dispose()); // disposeObject can't see inside the shader
     mat.onBeforeCompile = (sh) => {
       sh.uniforms.uTime = uTime;
       sh.uniforms.uHeight = uHeight;

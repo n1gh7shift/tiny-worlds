@@ -11,7 +11,7 @@ const fail = (m) => { bad++; console.log('FAIL', m); };
 page.on('pageerror', (e) => fail(e.message));
 page.on('console', (m) => { if (m.type() === 'error' || /shader|NaN/i.test(m.text())) fail(m.text()); });
 await prepare(page);
-await page.goto(pathToFileURL(resolve('dist/index.html')).href);
+await page.goto(pathToFileURL(resolve('dist/index.html')).href); await page.waitForFunction(() => window.__scene && !window.__scene.loading);
 await wait(1500);
 await page.click('#btnSpin');
 await page.evaluate(() => {

@@ -8,7 +8,7 @@ import { prepare, wait } from './helper.mjs';
 const browser = await puppeteer.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', args: ['--ignore-gpu-blocklist'], defaultViewport: { width: 1280, height: 800, deviceScaleFactor: 1.5 } });
 const page = await browser.newPage(); let bad = 0;
 page.on('pageerror', (e) => { bad++; console.log('FAIL', e.message); });
-await prepare(page); await page.goto(pathToFileURL(resolve('dist/index.html')).href); await wait(1500);
+await prepare(page); await page.goto(pathToFileURL(resolve('dist/index.html')).href); await wait(1500); await page.waitForFunction(() => window.__scene && !window.__scene.loading);
 const r = await page.evaluate(() => {
   const { plane } = __beach, step = plane.update, src = document.getElementById('plane'), out = { kinks: {}, shots: 0 };
   const sheet = document.createElement('canvas'); sheet.width = 1920; sheet.height = 1980; const g = sheet.getContext('2d'); g.fillStyle = '#4a90c0'; g.fillRect(0, 0, 1920, 1980);
