@@ -6,6 +6,10 @@ import { create as space } from './space.js';
 import { create as forest } from './forest.js';
 import { create as city } from './city.js';
 import { create as reef } from './reef.js';
+import { create as rainbow } from './rainbow.js';
+import { create as galaxy } from './galaxy.js';
+import { create as candy } from './candy.js';
+import { create as northpole } from './northpole.js';
 
 export const SCENES = {
   beach: { create: beach, title: 'Beach' },
@@ -14,5 +18,9 @@ export const SCENES = {
   forest: { create: forest, title: 'Forest' },
   city: { create: city, title: 'City' },
   reef: { create: reef, title: 'Reef' },
+  rainbow: { create: rainbow, title: 'Rainbow' },
+  galaxy: { create: galaxy, title: 'Galaxy' },
+  candy: { create: candy, title: 'Candy' },
+  northpole: { create: northpole, title: 'North Pole' },
 };
 export const DEFAULT_SCENE = 'beach';

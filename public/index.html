@@ -67,7 +67,8 @@
     button:active { transform: scale(.96); }
     .spacer { flex: 1; }
     .break { flex-basis: 100%; height: 0; }
-    .scenes button { min-width: 0; padding: 0 22px; }
+    .scenes { flex-wrap: wrap; }
+    .scenes button { min-width: 0; padding: 0 20px; }
     /* Sound drawer: only the icon shows until it is tapped, then the rest slides in from the edge */
     #sound {
       position: absolute; right: 0; top: calc(60px + var(--sy)); height: 80px; display: flex; align-items: center;
@@ -127,6 +128,10 @@
         <button data-scene="forest">Forest</button>
         <button data-scene="city">City</button>
         <button data-scene="reef">Reef</button>
+        <button data-scene="rainbow">Rainbow</button>
+        <button data-scene="galaxy">Galaxy</button>
+        <button data-scene="candy">Candy</button>
+        <button data-scene="northpole">North Pole</button>
       </div>
       <div class="break"></div>
       <div class="group">

@@ -13,7 +13,7 @@ namespace Beach3D
 {
     public class ControlSystem : CrestronControlSystem
     {
-        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-66) say which
+        // Digital joins. Keep in step with src/joins.js. The scene-switch joins (61-70) say which
         // scene is active, so the generic prop joins (100+) that several scenes share read in context.
         static readonly Dictionary<uint, string> Actions = new Dictionary<uint, string>
         {
@@ -29,6 +29,7 @@ namespace Beach3D
             { 56, "Cloud 6" }, { 57, "Cloud 7" }, { 58, "Cloud 8" }, { 59, "Cloud 9" },
             // scene switches
             { 61, "Scene: Beach" }, { 62, "Scene: Winter" }, { 63, "Scene: Space" }, { 64, "Scene: Forest" }, { 65, "Scene: City" }, { 66, "Scene: Reef" },
+            { 67, "Scene: Rainbow" }, { 68, "Scene: Galaxy" }, { 69, "Scene: Candy" }, { 70, "Scene: North Pole" },
             // shared props across the new scenes
             { 100, "Tree 1" }, { 101, "Tree 2" }, { 102, "Tree 3" }, { 103, "Tree 4" }, { 104, "Tree 5" }, { 105, "Pine 1" }, { 106, "Pine 2" },
             // winter
@@ -47,6 +48,27 @@ namespace Beach3D
             // reef
             { 156, "Treasure chest" }, { 157, "Octopus" }, { 158, "Clam (pearl)" }, { 159, "Anemone 1" }, { 160, "Anemone 2" }, { 161, "Anemone 3" },
             { 162, "Sea turtle" }, { 163, "Starfish" }, { 164, "Eel" }, { 165, "Amphora" }, { 166, "Fish school" }, { 167, "Open water (bubbles)" },
+            // rainbow
+            { 170, "Kart 1" }, { 171, "Kart 2" }, { 172, "Kart 3" }, { 173, "Kart 4" }, { 174, "Kart 5" }, { 175, "Kart 6" },
+            { 176, "Start arch" }, { 177, "Boost pad 1" }, { 178, "Boost pad 2" }, { 179, "Boost pad 3" }, { 180, "Rainbow planet 1" }, { 181, "Rainbow planet 2" },
+            { 182, "Rainbow planet 3" }, { 183, "Rainbow star 1" }, { 184, "Rainbow star 2" }, { 185, "Rainbow star 3" }, { 186, "Rainbow star 4" }, { 187, "Rainbow star 5" },
+            { 188, "Rainbow star 6" }, { 189, "Rainbow comet" }, { 190, "Grandstand" }, { 191, "Fireworks" }, { 192, "Track" },
+            // galaxy
+            { 200, "Lava world" }, { 201, "Ocean world" }, { 202, "Desert world (moon)" }, { 203, "Gas giant" }, { 204, "Ringed giant" }, { 205, "Ice world" },
+            { 206, "Star" }, { 207, "Black hole" }, { 208, "Comet" }, { 209, "UFO" }, { 210, "Pulsar" }, { 211, "Galaxy core" },
+            { 212, "Nebula" }, { 213, "Asteroid belt" }, { 214, "Shooting star" },
+            // candy
+            { 220, "Giant lollipop" }, { 221, "Chocolate pond" }, { 222, "Gingerbread house" }, { 223, "Candy train" }, { 224, "Jelly bear" }, { 225, "Gingerbread person 1" },
+            { 226, "Gingerbread person 2" }, { 227, "Cupcake" }, { 228, "Doughnut" }, { 229, "Ice-cream trees" }, { 230, "Candyfloss cloud 1" }, { 231, "Candyfloss cloud 2" },
+            { 232, "Gumdrop 1" }, { 233, "Gumdrop 2" }, { 234, "Gumdrop 3" }, { 235, "Candy cane 1" }, { 236, "Candy cane 2" }, { 237, "Candy cane 3" },
+            { 238, "Candy cane 4" }, { 239, "Candy cane 5" }, { 240, "Lollipop 1" }, { 241, "Lollipop 2" }, { 242, "Lollipop 3" }, { 243, "Lollipop 4" },
+            { 244, "Lollipop 5" }, { 245, "Lollipop 6" }, { 246, "Lollipop 7" }, { 247, "Lollipop 8" }, { 248, "Sugar ground" },
+            // northpole
+            { 250, "Christmas tree" }, { 251, "Sleigh ride" }, { 252, "Santa" }, { 253, "Present 1" }, { 254, "Present 2" }, { 255, "Present 3" },
+            { 256, "Present 4" }, { 257, "Present 5" }, { 258, "Present 6" }, { 259, "Elf 1" }, { 260, "Elf 2" }, { 261, "Elf 3" },
+            { 262, "Red-nosed reindeer" }, { 263, "Reindeer" }, { 264, "Workshop" }, { 265, "Workshop clock" }, { 266, "North Pole" }, { 267, "Toy train" },
+            { 268, "Penguin 1" }, { 269, "Penguin 2" }, { 270, "Stable" }, { 271, "Cottage 1" }, { 272, "Cottage 2" }, { 273, "Lamp posts" },
+            { 274, "North Pole snow" },
         };
         const uint VolumeJoin = 1;
         const string LogPath = "/user/Beach3D.log";

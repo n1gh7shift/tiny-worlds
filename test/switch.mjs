@@ -4,12 +4,12 @@
 import puppeteer from 'puppeteer-core';
 import { pathToFileURL } from 'node:url';
 import { resolve, join } from 'node:path';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import { prepare, swipeUp, wait } from './helper.mjs';
 
 const outDir = resolve(process.argv[2] || 'preview-shots/switch');
 mkdirSync(outDir, { recursive: true });
-const keys = ['beach', 'winter', 'space', 'forest', 'city', 'reef'];
+const mapped = new Set([...readFileSync('src/joins.js', 'utf8').matchAll(/'?([\w:]+)'?: \d+/g)].map((m) => m[1]));
 
 const browser = await puppeteer.launch({ executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', args: ['--ignore-gpu-blocklist'], defaultViewport: { width: 1280, height: 800, hasTouch: true } });
 const page = await browser.newPage();
@@ -24,6 +24,7 @@ await wait(2000);
 await swipeUp(page); await wait(600);
 await page.screenshot({ path: join(outDir, 'menu.png') });
 
+const keys = await page.evaluate(() => Object.keys(window.__scene.SCENES));
 const current = () => page.evaluate(() => window.__scene.active.key);
 for (const k of keys) {
   if (!(await page.$(`[data-scene="${k}"]`))) { bad++; console.log('MISSING picker button:', k); continue; }
@@ -34,6 +35,8 @@ for (const k of keys) {
   }
   const now = await current();
   if (now !== k) { bad++; console.log(`FAIL switch to ${k} (got ${now})`); continue; }
+  const missing = ['scene:' + k, ...await page.evaluate(() => window.__scene.active.joins)].filter((j) => !mapped.has(j));
+  if (missing.length) { bad++; console.log(`FAIL ${k}: not in joins.js: ${missing.join(' ')}`); }
   const fps = await page.evaluate(() => window.__scene.getFps());
   // close menu for a clean shot
   await page.touchscreen.tap(640, 300); await wait(900);
@@ -43,6 +46,6 @@ for (const k of keys) {
 
 // Switch back to beach and confirm it still runs (dispose/rebuild cycle survived).
 await swipeUp(page); await wait(500); await page.tap('[data-scene="beach"]'); await wait(1500);
-console.log(bad ? `${bad} PROBLEM(S)` : 'switch: all six scenes load and render');
+console.log(bad ? `${bad} PROBLEM(S)` : `switch: all ${keys.length} scenes load and render`);
 await browser.close();
 process.exit(bad ? 1 : 0);
