@@ -255,7 +255,7 @@ export function create(ctx) {
   function planet(orbit, angle, speed, r, tiltZ, spin, reach = r) {
     const holder = new THREE.Group(), tilt = new THREE.Group(), body = new THREE.Group();
     tilt.rotation.z = tiltZ; tilt.add(body); holder.add(tilt); group.add(holder);
-    const p = { i: planets.length, orbit, angle, speed, r, reach, spin, spinUp: 0, lean: 0, holder, tilt, body, home: new THREE.Vector3(), captured: false };
+    const p = { i: planets.length, orbit, angle: -angle, speed, r, reach, spin, spinUp: 0, lean: 0, holder, tilt, body, home: new THREE.Vector3(), captured: false };
     planets.push(p);
     return p;
   }
@@ -398,7 +398,7 @@ export function create(ctx) {
 
   // Pluto: a dwarf planet, tiny, on a tilted orbit, with its pale heart on one side
   const pluto = planet(35, 5.5, 0.011, 0.46, 0.2, -0.1);
-  pluto.lean = 0.21;
+  pluto.lean = 0.297; // 17 degrees
   add(pluto.body, paint(sphere(0.46, 3), (c) => {
     const n = vnoise(c.x * 6 + 70, c.z * 6 + c.y * 6 + 70);
     return jit(C(n > 0.6 ? '#8a4c34' : n > 0.38 ? '#c08a62' : '#d8b288'), 0.05);
@@ -413,7 +413,8 @@ export function create(ctx) {
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
     add(pluto.body, prep(g, C('#ffe9d2')), plain());
   }
-  const along = (p, a, v) => v.set(Math.cos(a) * p.orbit, -Math.sin(a) * Math.sin(p.lean) * p.orbit, Math.sin(a) * Math.cos(p.lean) * p.orbit);
+  // anticlockwise seen from above, as the real ones go
+  const along = (p, a, v) => v.set(Math.cos(a) * p.orbit, Math.sin(a) * Math.sin(p.lean) * p.orbit, -Math.sin(a) * Math.cos(p.lean) * p.orbit);
 
   // orbit lines: one draw call
   const lineMat = new THREE.LineBasicMaterial({ fog: false, transparent: true, opacity: 0.55, depthWrite: false });
@@ -805,7 +806,7 @@ export function create(ctx) {
     }
     clouds.rotation.y -= (0.12 + ocean.spinUp) * dt;
     moonA += (0.9 + moonFast) * dt;
-    moon.position.set(Math.cos(moonA) * 1.75, 0, Math.sin(moonA) * 1.75);
+    moon.position.set(Math.cos(moonA) * 1.75, 0, -Math.sin(moonA) * 1.75);
     belt.rotation.y += (0.03 + beltFast) * dt;
     disc.rotation.z -= 0.012 * dt * (1 + galBoost * 6);
     starBall.rotation.y += 0.12 * dt;
